@@ -1,47 +1,269 @@
 <!doctype html>
-
 <html lang="pl">
-
 <head>
-
 <meta charset="utf-8">
-
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-
 <meta name="theme-color" content="#111827">
-
 <title>Dom • Lisse</title>
-
 <style>
-
-:root{
-
-  --glass:rgba(13,22,36,.76);
-
-  --line:rgba(255,255,255,.17);
-
-  --ink:#fff;
-
-  --muted:#d4deeb;
-
-  --accent:#ffd27a
-
-}
-
+:root{--glass:rgba(13,22,36,.76);--line:rgba(255,255,255,.17);--ink:#fff;--muted:#d4deeb;--accent:#ffd27a}
 *{box-sizing:border-box}
+html,body{margin:0;width:100%;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+body{min-height:100vh;background:#101827 url("T%C5%82o%20na%20tv.jpg.JPEG") center center/cover fixed no-repeat}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(110deg,rgba(5,12,24,.70),rgba(5,12,24,.28) 55%,rgba(5,12,24,.52));z-index:-1}
+#app{min-height:100vh;padding:2vh 2.2vw;display:grid;grid-template-rows:auto 42vh auto;align-content:space-between;gap:1.6vh}
+.top{display:flex;align-items:center;justify-content:space-between;padding:0 1vw;text-shadow:0 2px 12px #000}
+.clock{font-size:clamp(54px,6.1vw,112px);font-weight:700;letter-spacing:-.065em;line-height:.95;font-variant-numeric:tabular-nums}
+.date{font-size:clamp(18px,1.5vw,28px);margin-top:.7vh;color:var(--muted)}
+.place{font-size:clamp(18px,1.5vw,28px);font-weight:650}
+.sun{color:var(--muted);font-size:clamp(14px,1vw,20px);margin-top:8px;text-align:right}
+.main{display:grid;grid-template-columns:1.05fr .95fr 1.15fr;gap:1.25vw;min-height:0}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:26px;padding:1.55vw;box-shadow:0 14px 40px #0005;backdrop-filter:blur(16px);min-width:0;min-height:0;overflow:hidden}
+.label{font-size:clamp(16px,1.15vw,22px);color:var(--muted);font-weight:650}
+.weather-main{display:flex;align-items:center;gap:1vw;margin:2.3vh 0 1.4vh}
+.temp{font-size:clamp(58px,5.5vw,100px);font-weight:650;letter-spacing:-.07em}
+.wxicon{font-size:clamp(44px,4.2vw,76px)}
+.desc{font-size:clamp(18px,1.35vw,26px);color:var(--muted)}
+.hourly{display:grid;grid-template-columns:repeat(4,1fr);gap:.5vw;margin-top:2vh}
+.hour{text-align:center;background:#ffffff13;border-radius:16px;padding:1.2vh .25vw;font-size:clamp(13px,.95vw,18px)}
+.hour b{display:block;font-size:clamp(20px,1.5vw,28px);margin-top:.6vh}
+.hour span{display:block;font-size:clamp(20px,1.5vw,28px);margin:.5vh 0}
+.news-list{margin-top:1.2vh;display:flex;flex-direction:column;gap:1vh}
+.news-item{padding:.8vh .8vw;border-radius:14px;background:#ffffff13;font-size:clamp(14px,.95vw,18px);line-height:1.25;color:var(--ink);text-decoration:none}
+.news-item small{display:block;color:var(--muted);font-size:.82em;margin-top:.35vh}
+.news-foot{font-size:clamp(12px,.78vw,15px);color:var(--muted);margin-top:.8vh}
+.photo{position:relative;padding:0;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .8s}
+.photo:after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}
+.photo-caption{position:absolute;z-index:2;bottom:1.5vw;left:1.5vw;color:white;font-size:clamp(16px,1.1vw,22px);text-shadow:0 1px 5px #000}
+.bottom{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:1.25vw;min-height:0}
+.compact{padding:1.35vw 1.5vw}
+.bigline{font-size:clamp(25px,2.2vw,43px);font-weight:700;margin-top:1.2vh}
+.sub{color:var(--muted);font-size:clamp(14px,.95vw,18px);margin-top:.6vh;line-height:1.3}
+.link{color:var(--accent);text-decoration:none}
+.radio-controls{display:flex;align-items:center;gap:1vw;margin-top:1.1vh}
+.play{border:0;border-radius:50%;width:52px;height:52px;background:#fff;color:#152033;font-size:22px;cursor:pointer}
+.radio-name{font-size:clamp(22px,1.8vw,34px);font-weight:700}
+.notice{position:fixed;right:1.5vw;top:1.2vh;display:flex;gap:.5vw;z-index:9}
+.pill{border-radius:99px;background:var(--glass);border:1px solid var(--line);padding:.55vh .8vw;color:var(--muted);font-size:clamp(11px,.75vw,14px)}
+@media(max-width:900px){
+#app{padding:12px;grid-template-rows:auto 1fr auto;gap:12px}
+.main,.bottom{grid-template-columns:1fr}
+.main{height:auto}
+.clock{font-size:64px}
+.card{min-height:220px}
+.photo{min-height:300px}
+body{background-attachment:scroll}
+.top{padding:12px 4px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="top">
+<div>
+<div class="clock" id="clock">--:--</div>
+<div class="date" id="date">Ładowanie daty…</div>
+</div>
+<div style="text-align:right">
+<div class="place">Lisse, Holandia</div>
+<div class="sun" id="sun">Wschód i zachód słońca: —</div>
+</div>
+</header>
 
-html,body{
+<section class="main">
+<div class="card">
+<div class="label">Pogoda teraz</div>
+<div class="weather-main">
+<div class="wxicon" id="wxicon">⛅</div>
+<div>
+<div class="temp" id="temp">—°</div>
+<div class="desc" id="wxdesc">Pobieranie danych…</div>
+</div>
+</div>
+<div class="label">Najbliższe godziny</div>
+<div class="hourly" id="hourly">
+<div class="hour">—</div>
+<div class="hour">—</div>
+<div class="hour">—</div>
+<div class="hour">—</div>
+</div>
+</div>
 
-  margin:0;width:100%;min-height:100%;
+<div class="card">
+<div class="label">Najnowsze wiadomości z Polski</div>
+<div class="news-list" id="news">
+<div class="news-item">Pobieranie najnowszych wiadomości…</div>
+</div>
+<div class="news-foot" id="newsStatus">Źródła: PAP · Polskie Radio</div>
+</div>
 
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+<div class="card photo">
+<img id="familyPhoto" src="zdjecia/IMG_2596.jpeg" alt="Rodzinne zdjęcie">
+<div class="photo-caption">Nasze chwile ❤️</div>
+</div>
+</section>
 
-  color:var(--ink)
+<section class="bottom">
+<div class="card compact bus-card">
+<div class="label">🚌 AUTOBUSY · NASSAUPARK</div>
+<div class="sub">Najbliższe odjazdy na żywo</div>
+<iframe title="Odjazdy autobusów Nassaupark" src="https://busminute.com/nl/nederland/haltes/lisse-nassaupark/" loading="lazy" style="width:100%;height:190px;border:0;border-radius:12px;background:#fff;"></iframe>
+<div class="sub">Linie 50 · 57 · 250 · 361</div>
+</div>
 
+<div class="card compact">
+<div class="label">🗑️ WYWÓZ ŚMIECI · NASSAUPARK</div>
+<div class="bigline" id="wasteNext">Najbliższy odbiór</div>
+<div class="sub" id="wasteToday">Ładowanie terminów…</div>
+<div class="sub" id="wasteList"></div>
+</div>
+
+<div class="card compact">
+<div class="label">Radio internetowe</div>
+<div class="radio-controls">
+<button class="play" id="play" aria-label="Odtwórz">▶</button>
+<div>
+<div class="radio-name">RMF MAXX</div>
+<div class="sub" id="radiostatus">Naciśnij Play, aby rozpocząć</div>
+</div>
+</div>
+<audio id="audio" preload="none" src="https://rs101-krk-cyfronet.rmfstream.pl/RMFMAXXX48"></audio>
+</div>
+</section>
+</div>
+
+<div class="notice">
+<span class="pill" id="weatherStatus">Pogoda: łączenie…</span>
+</div>
+
+<script>
+const LAT=52.263,LON=4.556,$=id=>document.getElementById(id);
+const photos=[
+'IMG_2596.jpeg',
+'IMG_5312.jpeg',
+'IMG_6241.jpeg',
+'IMG_6351.jpeg',
+'IMG_6403.jpeg',
+'IMG_6478.jpeg',
+'IMG_6722.jpeg',
+'IMG_7020.jpeg',
+'att.HrhaJgR6VUGQ7jkZcFndmwyMLo-nY8ZqhneWwOvg0E4.jpeg',
+'att.OM4IsD-wADvR06LsFmgVPVaJ2Dy-E3DN7kpSDqlxC2U.jpeg'
+];
+let p=0;
+
+function clock(){
+const d=new Date();
+$('clock').textContent=d.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
+$('date').textContent=d.toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 }
 
-body{
+function code(c){
+if(c===0)return['☀️','Bezchmurnie'];
+if([1,2].includes(c))return['🌤️','Częściowe zachmurzenie'];
+if(c===3)return['☁️','Pochmurno'];
+if([45,48].includes(c))return['🌫️','Mgła'];
+if([51,53,55,56,57].includes(c))return['🌦️','Mżawka'];
+if([61,63,65,66,67,80,81,82].includes(c))return['🌧️','Deszcz'];
+if([71,73,75,77,85,86].includes(c))return['❄️','Śnieg'];
+if([95,96,99].includes(c))return['⛈️','Burza'];
+return['⛅','Zmienna pogoda'];
+}
 
-  min-height:100vh;
+async function weather(){
+try{
+const u=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,weather_code&hourly=temperature_2m,weather_code&daily=sunrise,sunset&timezone=Europe%2FAmsterdam&forecast_days=1`;
+const r=await fetch(u);
+if(!r.ok)throw Error();
+const j=await r.json();
+renderWeather(j);
+$('weatherStatus').textContent='Pogoda: aktualna';
+}catch(e){
+$('weatherStatus').textContent='Pogoda: brak połączenia';
+}
+}
 
-  background:#101827 url("T%C5%82o%20na%20t
+function renderWeather(j){
+const[ic,de]=code(j.current.weather_code);
+$('wxicon').textContent=ic;
+$('temp').textContent=Math.round(j.current.temperature_2m)+'°';
+$('wxdesc').textContent=de;
+let start=j.hourly.time.findIndex(t=>new Date(t).getTime()>=Date.now());
+if(start<0)start=0;
+$('hourly').innerHTML='';
+for(let i=start;i<Math.min(start+4,j.hourly.time.length);i++){
+const[ico]=code(j.hourly.weather_code[i]);
+const h=new Date(j.hourly.time[i]).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
+$('hourly').innerHTML+=`<div class="hour">${h}<span>${ico}</span><b>${Math.round(j.hourly.temperature_2m[i])}°</b></div>`;
+}
+if(j.daily?.sunrise?.[0]){
+$('sun').textContent='Wschód '+new Date(j.daily.sunrise[0]).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})+' · Zachód '+new Date(j.daily.sunset[0]).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
+}
+}
+
+async function news(){
+const feeds=[
+{url:'https://www.pap.pl/rss.xml',name:'PAP'},
+{url:'https://www.polskieradio.pl/rss/aktualnosci.xml',name:'Polskie Radio'}
+];
+for(const f of feeds){
+try{
+const r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(f.url));
+if(!r.ok)throw Error();
+const xml=new DOMParser().parseFromString(await r.text(),'text/xml');
+const items=[...xml.querySelectorAll('item')].slice(0,4);
+if(!items.length)throw Error();
+$('news').innerHTML=items.map(it=>{
+const title=it.querySelector('title')?.textContent?.trim()||'Wiadomość';
+const link=it.querySelector('link')?.textContent?.trim()||f.url;
+const safe=title.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+return`<a class="news-item" href="${link}" target="_blank" rel="noopener">${safe}<small>${f.name}</small></a>`;
+}).join('');
+$('newsStatus').textContent='Źródło: '+f.name+' · odświeżanie co 15 min';
+return;
+}catch(e){}
+}
+$('news').innerHTML='<a class="news-item" href="https://www.pap.pl/" target="_blank" rel="noopener">Polska Agencja Prasowa</a><a class="news-item" href="https://www.polskieradio.pl/" target="_blank" rel="noopener">Polskie Radio</a>';
+$('newsStatus').textContent='Nie udało się pobrać RSS — otwórz serwis';
+}
+
+function rotate(){
+p=(p+1)%photos.length;
+const im=$('familyPhoto');
+im.style.opacity=0;
+setTimeout(()=>{
+im.src='zdjecia/'+photos[p];
+im.style.opacity=1;
+},700);
+}
+
+$('play').addEventListener('click',async()=>{
+const a=$('audio');
+try{
+if(a.paused){
+await a.play();
+$('play').textContent='Ⅱ';
+$('radiostatus').textContent='Odtwarzanie na żywo';
+}else{
+a.pause();
+$('play').textContent='▶';
+$('radiostatus').textContent='Wstrzymano';
+}
+}catch(e){
+$('radiostatus').textContent='Nie udało się uruchomić strumienia';
+}
+});
+
+$('audio').addEventListener('error',()=>$('radiostatus').textContent='Strumień niedostępny — sprawdź połączenie');
+
+clock();
+weather();
+news();
+setInterval(clock,60000);
+setInterval(weather,300000);
+setInterval(news,900000);
+setInterval(rotate,20000);
+</script>
+</body>
+</html>
