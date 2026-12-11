@@ -64,16 +64,23 @@ body:before{content:"";position:fixed;inset:0;background:linear-gradient(110deg,
   <div class="card photo"><img id="familyPhoto" src="zdjecia/IMG_2596.jpeg" alt="Rodzinne zdjęcie"><div class="photo-caption">Nasze chwile ❤️</div></div>
 </section>
 <section class="bottom">
+  div class="card compact bus-card">
+<div class="label">🚌 AUTOBUSY · NASSAUPARK</div>
+<div class="sub">Najbliższe odjazdy na żywo</div>
+<iframe
+title="Odjazdy autobusów Nassaupark"
+src="https://busminute.com/nl/nederland/haltes/lisse-nassaupark/"
+loading="lazy"
+style="width:100%;height:190px;border:0;border-radius:12px;background:#fff;">
+</iframe>
+<div class="sub">Linie 50 · 57 · 250 · 361</div>
+</div>
   <div class="card compact">
-    <div class="label">Autobus · Nassaupark</div><div class="bigline">Odjazdy i komunikaty</div>
-    <div class="sub">Sprawdź aktualne godziny odjazdów oraz ewentualne objazdy dla przystanku Nassaupark.</div>
-    <div class="sub"><a class="link" href="https://www.qbuzz.nl/" target="_blank" rel="noopener">Qbuzz · komunikaty</a> · <a class="link" href="https://ovbuddy.app/halte/lisse/nassaupark" target="_blank" rel="noopener">Nassaupark · odjazdy</a> · <a class="link" href="https://9292.nl/" target="_blank" rel="noopener">9292</a></div>
-  </div>
-  <div class="card compact">
-    <div class="label">Wywóz odpadów · 2161 TN, nr 7</div><div class="bigline">Kalendarz odbioru</div>
-    <div class="sub">Otwórz kalendarz Meerlanden i wpisz kod pocztowy 2161 TN oraz numer domu 7, aby zobaczyć właściwe terminy.</div>
-    <div class="sub"><a class="link" href="https://inzamelkalender.meerlanden.nl/modules/800bf8d7-6dd1-4490-ba9d-b419d6dc8a45/kalender/" target="_blank" rel="noopener">Otwórz kalendarz Meerlanden</a></div>
-  </div>
+<div class="label">🗑️ WYWÓZ ŚMIECI · NASSAUPARK</div>
+<div class="bigline" id="wasteNext">Najbliższy odbiór</div>
+<div class="sub" id="wasteToday">Ładowanie terminów…</div>
+<div class="sub" id="wasteList"></div>
+</div>
   <div class="card compact">
     <div class="label">Radio internetowe</div>
     <div class="radio-controls"><button class="play" id="play" aria-label="Odtwórz">▶</button><div><div class="radio-name">RMF MAXX</div><div class="sub" id="radiostatus">Naciśnij Play, aby rozpocząć</div></div></div>
