@@ -1,6 +1,3 @@
-
-<!DOCTYPE html>
-<html lang="pl"
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -26,9 +23,18 @@ body:before{
  background:rgba(5,12,25,.25);
  pointer-events:none;z-index:-1;
 }
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#lights{position:fixed;top:0;left:0;right:0;height:30px;display:flex;justify-content:space-around;pointer-events:none;z-index:4}
+#lights:before{content:"";position:absolute;top:4px;left:0;right:0;height:2px;background:#000a}
+#lights i{
+ width:10px;height:15px;margin-top:6px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;
+ background:var(--c);box-shadow:0 0 12px 4px var(--c);
+ animation:tw 2.4s ease-in-out infinite;animation-delay:var(--d);
+}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
 #app{
- position:relative;min-height:100vh;padding:2vh 2vw;
- display:grid;grid-template-rows:auto 34vh 25vh;gap:2vh;
+ position:relative;z-index:1;height:100vh;padding:calc(2vh + 24px) 2vw 2vh;
+ display:grid;grid-template-rows:auto minmax(0,1.35fr) minmax(0,1fr);gap:2vh;
 }
 header{
  display:flex;justify-content:space-between;
@@ -54,11 +60,15 @@ header{
 .hour{background:#ffffff16;border-radius:10px;padding:7px 2px;text-align:center;font-size:clamp(11px,.8vw,15px)}
 .hour span{display:block;font-size:20px;margin:4px}
 .hour b{font-size:17px}
+.hour small{display:block;color:var(--muted);font-size:clamp(10px,.7vw,13px);margin-top:2px}
 .newslist{display:flex;flex-direction:column;gap:7px;margin-top:10px}
 .newsitem{
  display:block;color:white;text-decoration:none;background:#ffffff15;
  padding:8px 10px;border-radius:10px;
  font-size:clamp(12px,.9vw,16px);line-height:1.25;
+}
+.newsitem .t{
+ display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
 .newsitem small{display:block;color:var(--gold);margin-top:4px}
 .newssource{font-size:11px;color:var(--muted);margin-top:6px}
@@ -79,7 +89,7 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
  padding:7px 12px;font-size:11px;color:var(--muted);z-index:5;
 }
 @media(max-width:900px){
- #app{display:block;padding:12px}
+ #app{display:block;height:auto;min-height:100vh;padding:38px 12px 12px}
  header{margin-bottom:14px}
  .clock{font-size:52px}
  .main,.bottom{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:12px}
@@ -90,6 +100,8 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
 </style>
 </head>
 <body>
+<canvas id="snow"></canvas>
+<div id="lights"></div>
 <div id="app">
 
 <header>
@@ -138,7 +150,7 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
   <div class="big">Najbliższe odjazdy</div>
   <div class="sub">Linie 50 · 57 · 250 · 361</div>
   <div class="sub">
-   <a href="https://busminute.com/nl/nederland/haltes/lisse-nassaupark/" target="_blank">
+   <a href="https://busminute.com/nl/nederland/haltes/lisse-nassaupark/" target="_blank" rel="noopener">
     Otwórz rozkład Nassaupark ↗
    </a>
   </div>
@@ -147,13 +159,9 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
  <div class="card">
   <div class="label">🗑️ WYWÓZ ŚMIECI</div>
   <div class="big">Terminy odbioru</div>
+  <div class="sub" id="trash">—</div>
   <div class="sub">
-   11.12 – Papier<br>
-   16.12 – GFT<br>
-   23.12 – PBD / PMD
-  </div>
-  <div class="sub">
-   <a href="https://www.meerlanden.nl/" target="_blank">Kalendarz Meerlanden ↗</a>
+   <a href="https://www.meerlanden.nl/" target="_blank" rel="noopener">Kalendarz Meerlanden ↗</a>
   </div>
  </div>
 
@@ -166,8 +174,7 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
     <div class="sub" id="radiostatus">Naciśnij Play</div>
    </div>
   </div>
-  <audio id="audio" preload="none"
-   src="https://rs101-krk-cyfronet.rmfstream.pl/RMFMAXXX48"></audio>
+  <audio id="audio" preload="none"></audio>
  </div>
 </section>
 </div>
@@ -176,14 +183,37 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
 
 <script>
 const $=id=>document.getElementById(id);
-const LAT=52.263,LON=4.556;
+const LAT=52.263,LON=4.556,TZ='Europe/Amsterdam';
+const STREAM='https://rs101-krk-cyfronet.rmfstream.pl/RMFMAXXX48';
+
+/* ---- Terminy wywozu śmieci: dopisuj kolejne [data RRRR-MM-DD, rodzaj] ---- */
+const TRASH=[
+ ['2026-12-11','Papier'],
+ ['2026-12-16','GFT'],
+ ['2026-12-23','PBD / PMD']
+];
+
+/* fetch z limitem czasu (działa też na starszych przeglądarkach TV) */
+function fetchT(url,ms=8000){
+ const ctrl=new AbortController();
+ const t=setTimeout(()=>ctrl.abort(),ms);
+ return fetch(url,{signal:ctrl.signal}).finally(()=>clearTimeout(t));
+}
 
 function updateClock(){
  const d=new Date();
- $('clock').textContent=d.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
+ $('clock').textContent=d.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit',timeZone:TZ});
  $('date').textContent=d.toLocaleDateString('pl-PL',{
-  weekday:'long',day:'numeric',month:'long',year:'numeric'
+  weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:TZ
  });
+}
+
+function renderTrash(){
+ const today=new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(new Date());
+ const next=TRASH.filter(x=>x[0]>=today).slice(0,3);
+ $('trash').innerHTML=next.length
+  ? next.map(x=>x[0].slice(8,10)+'.'+x[0].slice(5,7)+' – '+x[1]).join('<br>')
+  : 'Brak dat — uzupełnij listę TRASH w kodzie';
 }
 
 function weatherCode(c){
@@ -191,17 +221,18 @@ function weatherCode(c){
  if(c<=2)return['🌤️','Częściowe zachmurzenie'];
  if(c===3)return['☁️','Pochmurno'];
  if(c===45||c===48)return['🌫️','Mgła'];
- if(c<=57)return['🌦️','Mżawka'];
- if(c<=67||(c>=80&&c<=82))return['🌧️','Deszcz'];
+ if(c>=51&&c<=57)return['🌦️','Mżawka'];
+ if((c>=61&&c<=67)||(c>=80&&c<=82))return['🌧️','Deszcz'];
  if((c>=71&&c<=77)||(c>=85&&c<=86))return['❄️','Śnieg'];
  if(c>=95)return['⛈️','Burza'];
  return['⛅','Zmienna pogoda'];
 }
 
+let weatherLoaded=false;
 async function loadWeather(){
  try{
-  const url=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code,precipitation_probability&daily=sunrise,sunset&timezone=Europe%2FAmsterdam&forecast_days=1`;
-  const r=await fetch(url);
+  const url=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code,precipitation_probability&daily=sunrise,sunset&timezone=Europe%2FAmsterdam&forecast_days=2`;
+  const r=await fetchT(url);
   if(!r.ok)throw Error('Pogoda niedostępna');
   const j=await r.json();
   const [ico,desc]=weatherCode(j.current.weather_code);
@@ -211,25 +242,25 @@ async function loadWeather(){
   $('weatherExtra').textContent=
    'Odczuwalna '+Math.round(j.current.apparent_temperature)+'° · Wiatr '+
    Math.round(j.current.wind_speed_10m)+' km/h · Wilgotność '+
-   j.current.relative_humidity_2m+'%';
+   j.current.relative_humidity_2m+'% · Opady '+j.current.precipitation+' mm';
 
-  let i=j.hourly.time.findIndex(t=>new Date(t).getTime()>=Date.now());
+  /* czasy z API są już w strefie Amsterdamu — porównujemy je jako tekst */
+  let i=j.hourly.time.findIndex(t=>t>j.current.time);
   if(i<0)i=0;
-  $('hours').innerHTML='';
+  const cells=[];
   for(let n=i;n<Math.min(i+4,j.hourly.time.length);n++){
    const [ic]=weatherCode(j.hourly.weather_code[n]);
-   const h=new Date(j.hourly.time[n]).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
+   const h=j.hourly.time[n].slice(11,16);
    const rain=j.hourly.precipitation_probability[n];
-   $('hours').innerHTML+=`<div class="hour">${h}<span>${ic}</span><b>${Math.round(j.hourly.temperature_2m[n])}°</b><small>${rain??'—'}% deszczu</small></div>`;
+   cells.push(`<div class="hour">${h}<span>${ic}</span><b>${Math.round(j.hourly.temperature_2m[n])}°</b><small>💧 ${rain==null?'—':rain}%</small></div>`);
   }
-  $('sun').textContent='Wschód '+
-   new Date(j.daily.sunrise[0]).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})+
-   ' · Zachód '+
-   new Date(j.daily.sunset[0]).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
+  $('hours').innerHTML=cells.join('');
+  $('sun').textContent='Wschód '+j.daily.sunrise[0].slice(11,16)+' · Zachód '+j.daily.sunset[0].slice(11,16);
   $('weatherStatus').textContent='Pogoda: aktualna';
+  weatherLoaded=true;
  }catch(e){
   $('weatherStatus').textContent='Pogoda: brak połączenia';
-  $('wxdesc').textContent='Nie udało się pobrać danych';
+  if(!weatherLoaded)$('wxdesc').textContent='Nie udało się pobrać danych';
  }
 }
 
@@ -238,6 +269,13 @@ const feeds=[
  {url:'https://hej.mielec.pl/pl/rss.xml',name:'Hej Mielec',home:'https://hej.mielec.pl/'}
 ];
 
+function safeUrl(u,fallback){
+ try{
+  const x=new URL(u,fallback);
+  return /^https?:$/.test(x.protocol)?x.href:fallback;
+ }catch(e){return fallback;}
+}
+
 async function fetchFeed(feed){
  const proxies=[
   'https://api.allorigins.win/raw?url=',
@@ -245,39 +283,58 @@ async function fetchFeed(feed){
  ];
  for(const proxy of proxies){
   try{
-   const response=await fetch(proxy+encodeURIComponent(feed.url));
+   const response=await fetchT(proxy+encodeURIComponent(feed.url));
    if(!response.ok)throw Error('RSS niedostępny');
    const xmlText=await response.text();
    const xml=new DOMParser().parseFromString(xmlText,'text/xml');
    if(xml.querySelector('parsererror'))throw Error('Nieprawidłowy RSS');
-   const items=[...xml.querySelectorAll('item')].slice(0,3);
+   const items=[...xml.querySelectorAll('item')].slice(0,2);
    if(!items.length)throw Error('Brak wpisów');
-   return items.map(item=>({
-    title:item.querySelector('title')?.textContent?.trim()||'Wiadomość',
-    link:item.querySelector('link')?.textContent?.trim()||feed.home,
-    source:feed.name
-   }));
+   return items.map(item=>{
+    const t=item.querySelector('title'),l=item.querySelector('link');
+    return{
+     title:(t&&t.textContent.trim())||'Wiadomość',
+     link:safeUrl(l&&l.textContent.trim(),feed.home),
+     source:feed.name
+    };
+   });
   }catch(e){}
  }
  return [];
 }
 
+let newsLoaded=false;
 async function loadNews(){
  const results=await Promise.all(feeds.map(fetchFeed));
- const all=results.flat();
+ /* na przemian: WP, Mielec, WP, Mielec */
+ const all=[];
+ for(let n=0;n<2;n++)results.forEach(r=>{if(r[n])all.push(r[n]);});
+ const box=$('news');
  if(!all.length){
-  $('news').innerHTML=feeds.map(f=>
-   `<a class="newsitem" href="${f.home}" target="_blank" rel="noopener">${f.name} — otwórz serwis ↗</a>`
-  ).join('');
+  if(newsLoaded){
+   $('newsstatus').textContent='Nie udało się odświeżyć — pokazuję poprzednie wiadomości';
+   return;
+  }
+  box.innerHTML='';
+  feeds.forEach(f=>{
+   const a=document.createElement('a');
+   a.className='newsitem';a.href=f.home;a.target='_blank';a.rel='noopener';
+   a.textContent=f.name+' — otwórz serwis ↗';
+   box.appendChild(a);
+  });
   $('newsstatus').textContent='RSS chwilowo niedostępny — linki do portali działają';
   return;
  }
- $('news').innerHTML=all.map(x=>{
-  const title=x.title.replace(/[&<>"']/g,c=>({
-   '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  }[c]));
-  return `<a class="newsitem" href="${x.link}" target="_blank" rel="noopener">${title}<small>${x.source}</small></a>`;
- }).join('');
+ box.innerHTML='';
+ all.forEach(x=>{
+  const a=document.createElement('a');
+  a.className='newsitem';a.href=x.link;a.target='_blank';a.rel='noopener';
+  const t=document.createElement('div');t.className='t';t.textContent=x.title;
+  const s=document.createElement('small');s.textContent=x.source;
+  a.append(t,s);
+  box.appendChild(a);
+ });
+ newsLoaded=true;
  $('newsstatus').textContent='WP.pl i Hej Mielec · odświeżanie co 15 minut';
 }
 
@@ -290,27 +347,38 @@ const photos=[
 ];
 let photoIndex=0;
 
-function rotatePhoto(){
+function rotatePhoto(tries=0){
  const img=$('familyPhoto');
  img.style.opacity=0;
  setTimeout(()=>{
   photoIndex=(photoIndex+1)%photos.length;
+  img.onload=()=>{img.style.opacity=1;};
+  /* brakujące zdjęcie → przeskocz do następnego */
+  img.onerror=()=>{
+   if(tries<photos.length)rotatePhoto(tries+1);
+   else img.style.opacity=1;
+  };
   img.src='zdjecia/'+photos[photoIndex];
-  img.onload=()=>img.style.opacity=1;
-  img.onerror=()=>{img.style.opacity=1;};
  },600);
 }
 
+const audio=$('audio');
 $('play').addEventListener('click',async()=>{
- const a=$('audio');
  try{
-  if(a.paused){
-   await a.play();
+  if(!audio.getAttribute('src')){
+   /* zawsze startuj „na żywo”, a nie od starego bufora */
+   audio.src=STREAM;
+   audio.load();
+   await audio.play();
    $('play').textContent='Ⅱ';
+   $('play').setAttribute('aria-label','Pauza');
    $('radiostatus').textContent='Odtwarzanie na żywo';
   }else{
-   a.pause();
+   audio.pause();
+   audio.removeAttribute('src');
+   audio.load();
    $('play').textContent='▶';
+   $('play').setAttribute('aria-label','Odtwórz');
    $('radiostatus').textContent='Wstrzymano';
   }
  }catch(e){
@@ -318,344 +386,50 @@ $('play').addEventListener('click',async()=>{
  }
 });
 
-$('audio').addEventListener('error',()=>{
+audio.addEventListener('error',()=>{
+ if(!audio.getAttribute('src'))return;
  $('radiostatus').textContent='Strumień niedostępny';
+ $('play').textContent='▶';
 });
 
-updateClock();
-loadWeather();
-loadNews();
-setInterval(updateClock,60000);
-setInterval(loadWeather,300000);
-setInterval(loadNews,900000);
-setInterval(rotatePhoto,20000);
-</script>
-</body>
-</html>
-
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14243a">
-<title>Dom • Lisse</title>
-<style>
-:root{
- --glass:rgba(12,23,42,.80);
- --line:rgba(255,255,255,.25);
- --muted:#e2eafa;
- --gold:#ffda8b;
-}
-*{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;color:white;
- font-family:Arial,sans-serif;
- background:#102033 url("swieta.png") center center/cover fixed no-repeat;
-}
-body:before{
- content:"";position:fixed;inset:0;
- background:rgba(5,12,25,.25);
- pointer-events:none;z-index:-1;
-}
-#app{
- position:relative;min-height:100vh;padding:2vh 2vw;
- display:grid;grid-template-rows:auto 34vh 25vh;gap:2vh;
-}
-header{
- display:flex;justify-content:space-between;
- align-items:center;text-shadow:0 2px 12px #000;
-}
-.clock{font-size:clamp(48px,5vw,88px);font-weight:bold;letter-spacing:-.06em}
-.date{font-size:clamp(16px,1.3vw,23px);color:var(--muted)}
-.place{font-size:clamp(19px,1.6vw,28px);font-weight:bold;text-align:right}
-.sun{font-size:clamp(12px,.9vw,17px);color:var(--muted);margin-top:7px;text-align:right}
-.main{display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:1.2vw;min-height:0}
-.card{
- background:var(--glass);border:1px solid var(--line);
- border-radius:22px;padding:1.1vw;
- box-shadow:0 12px 35px #0006;backdrop-filter:blur(15px);
- overflow:hidden;min-width:0;min-height:0;
-}
-.label{font-size:clamp(15px,1.1vw,21px);font-weight:bold;color:var(--muted)}
-.weather{display:flex;align-items:center;gap:12px;margin:1vh 0}
-.temp{font-size:clamp(42px,4vw,70px);font-weight:bold}
-.wxicon{font-size:clamp(35px,3vw,55px)}
-.desc{font-size:clamp(14px,1vw,19px);color:var(--muted)}
-.hours{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:10px}
-.hour{background:#ffffff16;border-radius:10px;padding:7px 2px;text-align:center;font-size:clamp(11px,.8vw,15px)}
-.hour span{display:block;font-size:20px;margin:4px}
-.hour b{font-size:17px}
-.newslist{display:flex;flex-direction:column;gap:7px;margin-top:10px}
-.newsitem{
- display:block;color:white;text-decoration:none;background:#ffffff15;
- padding:8px 10px;border-radius:10px;
- font-size:clamp(12px,.9vw,16px);line-height:1.25;
-}
-.newsitem small{display:block;color:var(--gold);margin-top:4px}
-.newssource{font-size:11px;color:var(--muted);margin-top:6px}
-.photo{padding:0;position:relative}
-.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .7s}
-.phototext{position:absolute;bottom:12px;left:15px;font-size:20px;font-weight:bold;text-shadow:0 2px 8px #000}
-.bottom{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.2vw;min-height:0}
-.bottom .card{padding:1.2vw}
-.big{font-size:clamp(22px,1.8vw,32px);font-weight:bold;margin-top:12px}
-.sub{font-size:clamp(12px,.9vw,16px);color:var(--muted);margin-top:7px;line-height:1.4}
-a{color:var(--gold)}
-.radio{display:flex;align-items:center;gap:15px;margin-top:15px}
-button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:#142234;font-size:22px;cursor:pointer}
-.radio strong{font-size:clamp(21px,1.7vw,30px)}
-.status{
- position:fixed;right:12px;top:10px;background:var(--glass);
- border:1px solid var(--line);border-radius:30px;
- padding:7px 12px;font-size:11px;color:var(--muted);z-index:5;
-}
-@media(max-width:900px){
- #app{display:block;padding:12px}
- header{margin-bottom:14px}
- .clock{font-size:52px}
- .main,.bottom{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:12px}
- .card{padding:16px;min-height:180px}
- .photo{height:260px}
- .photo img{height:260px}
-}
-</style>
-</head>
-<body>
-<div id="app">
-
-<header>
- <div>
-  <div class="clock" id="clock">--:--</div>
-  <div class="date" id="date">Ładowanie daty…</div>
- </div>
- <div>
-  <div class="place">🎄 Lisse, Holandia</div>
-  <div class="sun" id="sun">Wschód i zachód słońca: —</div>
- </div>
-</header>
-
-<section class="main">
- <div class="card">
-  <div class="label">🌦️ POGODA · LISSE</div>
-  <div class="weather">
-   <div class="wxicon" id="wxicon">⛅</div>
-   <div>
-    <div class="temp" id="temp">—°</div>
-    <div class="desc" id="wxdesc">Pobieranie…</div>
-   </div>
-  </div>
-  <div class="label">Najbliższe godziny</div>
-  <div class="hours" id="hours"></div>
-  <div class="sub" id="weatherExtra">Wiatr i opady: pobieranie…</div>
- </div>
-
- <div class="card">
-  <div class="label">🇵🇱 WIADOMOŚCI Z POLSKI</div>
-  <div class="newslist" id="news">
-   <div class="newsitem">Pobieranie wiadomości…</div>
-  </div>
-  <div class="newssource" id="newsstatus">WP.pl · Hej Mielec</div>
- </div>
-
- <div class="card photo">
-  <img id="familyPhoto" src="zdjecia/IMG_2596.jpeg" alt="Rodzinne zdjęcie">
-  <div class="phototext">Nasze chwile ❤️</div>
- </div>
-</section>
-
-<section class="bottom">
- <div class="card">
-  <div class="label">🚌 AUTOBUSY · NASSAUPARK</div>
-  <div class="big">Najbliższe odjazdy</div>
-  <div class="sub">Linie 50 · 57 · 250 · 361</div>
-  <div class="sub">
-   <a href="https://busminute.com/nl/nederland/haltes/lisse-nassaupark/" target="_blank">
-    Otwórz rozkład Nassaupark ↗
-   </a>
-  </div>
- </div>
-
- <div class="card">
-  <div class="label">🗑️ WYWÓZ ŚMIECI</div>
-  <div class="big">Terminy odbioru</div>
-  <div class="sub">
-   11.12 – Papier<br>
-   16.12 – GFT<br>
-   23.12 – PBD / PMD
-  </div>
-  <div class="sub">
-   <a href="https://www.meerlanden.nl/" target="_blank">Kalendarz Meerlanden ↗</a>
-  </div>
- </div>
-
- <div class="card">
-  <div class="label">📻 RADIO INTERNETOWE</div>
-  <div class="radio">
-   <button id="play" aria-label="Odtwórz">▶</button>
-   <div>
-    <strong>RMF MAXX</strong>
-    <div class="sub" id="radiostatus">Naciśnij Play</div>
-   </div>
-  </div>
-  <audio id="audio" preload="none"
-   src="https://rs101-krk-cyfronet.rmfstream.pl/RMFMAXXX48"></audio>
- </div>
-</section>
-</div>
-
-<div class="status" id="weatherStatus">Pogoda: łączenie…</div>
-
-<script>
-const $=id=>document.getElementById(id);
-const LAT=52.263,LON=4.556;
-
-function updateClock(){
- const d=new Date();
- $('clock').textContent=d.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
- $('date').textContent=d.toLocaleDateString('pl-PL',{
-  weekday:'long',day:'numeric',month:'long',year:'numeric'
+/* ---- Świąteczne tło: lampki + padający śnieg ---- */
+(function(){
+ const L=$('lights'),cols=['#ff4d4d','#ffda8b','#5be37d','#5bb8ff'];
+ const n=Math.max(12,Math.round(innerWidth/55));
+ for(let k=0;k<n;k++){
+  const b=document.createElement('i');
+  b.style.setProperty('--c',cols[k%cols.length]);
+  b.style.setProperty('--d',(k%5)*0.45+'s');
+  L.appendChild(b);
+ }
+ const cv=$('snow'),ctx=cv.getContext('2d');
+ let W,H,flakes=[];
+ function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+ size();addEventListener('resize',size);
+ const COUNT=innerWidth<900?40:90;
+ for(let k=0;k<COUNT;k++)flakes.push({
+  x:Math.random()*W,y:Math.random()*H,
+  r:1+Math.random()*3,v:.4+Math.random()*1.1,d:Math.random()*Math.PI*2
  });
-}
-
-function weatherCode(c){
- if(c===0)return['☀️','Bezchmurnie'];
- if(c<=2)return['🌤️','Częściowe zachmurzenie'];
- if(c===3)return['☁️','Pochmurno'];
- if(c===45||c===48)return['🌫️','Mgła'];
- if(c<=57)return['🌦️','Mżawka'];
- if(c<=67||(c>=80&&c<=82))return['🌧️','Deszcz'];
- if((c>=71&&c<=77)||(c>=85&&c<=86))return['❄️','Śnieg'];
- if(c>=95)return['⛈️','Burza'];
- return['⛅','Zmienna pogoda'];
-}
-
-async function loadWeather(){
- try{
-  const url=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code,precipitation_probability&daily=sunrise,sunset&timezone=Europe%2FAmsterdam&forecast_days=1`;
-  const r=await fetch(url);
-  if(!r.ok)throw Error('Pogoda niedostępna');
-  const j=await r.json();
-  const [ico,desc]=weatherCode(j.current.weather_code);
-  $('wxicon').textContent=ico;
-  $('temp').textContent=Math.round(j.current.temperature_2m)+'°';
-  $('wxdesc').textContent=desc;
-  $('weatherExtra').textContent=
-   'Odczuwalna '+Math.round(j.current.apparent_temperature)+'° · Wiatr '+
-   Math.round(j.current.wind_speed_10m)+' km/h · Wilgotność '+
-   j.current.relative_humidity_2m+'%';
-
-  let i=j.hourly.time.findIndex(t=>new Date(t).getTime()>=Date.now());
-  if(i<0)i=0;
-  $('hours').innerHTML='';
-  for(let n=i;n<Math.min(i+4,j.hourly.time.length);n++){
-   const [ic]=weatherCode(j.hourly.weather_code[n]);
-   const h=new Date(j.hourly.time[n]).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
-   const rain=j.hourly.precipitation_probability[n];
-   $('hours').innerHTML+=`<div class="hour">${h}<span>${ic}</span><b>${Math.round(j.hourly.temperature_2m[n])}°</b><small>${rain??'—'}% deszczu</small></div>`;
+ function snow(){
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='rgba(255,255,255,.85)';
+  for(const f of flakes){
+   f.y+=f.v;f.d+=.01;f.x+=Math.sin(f.d)*.4;
+   if(f.y>H+5){f.y=-5;f.x=Math.random()*W;}
+   ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();
   }
-  $('sun').textContent='Wschód '+
-   new Date(j.daily.sunrise[0]).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})+
-   ' · Zachód '+
-   new Date(j.daily.sunset[0]).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
-  $('weatherStatus').textContent='Pogoda: aktualna';
- }catch(e){
-  $('weatherStatus').textContent='Pogoda: brak połączenia';
-  $('wxdesc').textContent='Nie udało się pobrać danych';
+  requestAnimationFrame(snow);
  }
-}
-
-const feeds=[
- {url:'https://wiadomosci.wp.pl/rss.xml',name:'WP.pl',home:'https://wiadomosci.wp.pl/'},
- {url:'https://hej.mielec.pl/pl/rss.xml',name:'Hej Mielec',home:'https://hej.mielec.pl/'}
-];
-
-async function fetchFeed(feed){
- const proxies=[
-  'https://api.allorigins.win/raw?url=',
-  'https://corsproxy.io/?url='
- ];
- for(const proxy of proxies){
-  try{
-   const response=await fetch(proxy+encodeURIComponent(feed.url));
-   if(!response.ok)throw Error('RSS niedostępny');
-   const xmlText=await response.text();
-   const xml=new DOMParser().parseFromString(xmlText,'text/xml');
-   if(xml.querySelector('parsererror'))throw Error('Nieprawidłowy RSS');
-   const items=[...xml.querySelectorAll('item')].slice(0,3);
-   if(!items.length)throw Error('Brak wpisów');
-   return items.map(item=>({
-    title:item.querySelector('title')?.textContent?.trim()||'Wiadomość',
-    link:item.querySelector('link')?.textContent?.trim()||feed.home,
-    source:feed.name
-   }));
-  }catch(e){}
- }
- return [];
-}
-
-async function loadNews(){
- const results=await Promise.all(feeds.map(fetchFeed));
- const all=results.flat();
- if(!all.length){
-  $('news').innerHTML=feeds.map(f=>
-   `<a class="newsitem" href="${f.home}" target="_blank" rel="noopener">${f.name} — otwórz serwis ↗</a>`
-  ).join('');
-  $('newsstatus').textContent='RSS chwilowo niedostępny — linki do portali działają';
-  return;
- }
- $('news').innerHTML=all.map(x=>{
-  const title=x.title.replace(/[&<>"']/g,c=>({
-   '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  }[c]));
-  return `<a class="newsitem" href="${x.link}" target="_blank" rel="noopener">${title}<small>${x.source}</small></a>`;
- }).join('');
- $('newsstatus').textContent='WP.pl i Hej Mielec · odświeżanie co 15 minut';
-}
-
-const photos=[
- 'IMG_2596.jpeg','IMG_5312.jpeg','IMG_6241.jpeg',
- 'IMG_6351.jpeg','IMG_6403.jpeg','IMG_6478.jpeg',
- 'IMG_6722.jpeg','IMG_7020.jpeg',
- 'att.HrhaJgR6VUGQ7jkZcFndmwyMLo-nY8ZqhneWwOvg0E4.jpeg',
- 'att.OM4IsD-wADvR06LsFmgVPVaJ2Dy-E3DN7kpSDqlxC2U.jpeg'
-];
-let photoIndex=0;
-
-function rotatePhoto(){
- const img=$('familyPhoto');
- img.style.opacity=0;
- setTimeout(()=>{
-  photoIndex=(photoIndex+1)%photos.length;
-  img.src='zdjecia/'+photos[photoIndex];
-  img.onload=()=>img.style.opacity=1;
-  img.onerror=()=>{img.style.opacity=1;};
- },600);
-}
-
-$('play').addEventListener('click',async()=>{
- const a=$('audio');
- try{
-  if(a.paused){
-   await a.play();
-   $('play').textContent='Ⅱ';
-   $('radiostatus').textContent='Odtwarzanie na żywo';
-  }else{
-   a.pause();
-   $('play').textContent='▶';
-   $('radiostatus').textContent='Wstrzymano';
-  }
- }catch(e){
-  $('radiostatus').textContent='Nie udało się uruchomić radia';
- }
-});
-
-$('audio').addEventListener('error',()=>{
- $('radiostatus').textContent='Strumień niedostępny';
-});
+ snow();
+})();
 
 updateClock();
+renderTrash();
 loadWeather();
 loadNews();
-setInterval(updateClock,60000);
+setInterval(updateClock,1000);
+setInterval(renderTrash,3600000);
 setInterval(loadWeather,300000);
 setInterval(loadNews,900000);
 setInterval(rotatePhoto,20000);
