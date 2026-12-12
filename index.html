@@ -413,7 +413,7 @@ async function loadNews(){
   box.appendChild(a);
  });
  newsLoaded=true;
- $('newsstatus').textContent='WP.pl · Polsat News · odświeżanie co 15 minut';
+ $('newsstatus').textContent='WP.pl · Polsat News · odświeżanie co 5 minut';
 }
 
 const photos=[
@@ -534,7 +534,7 @@ loadNews();
 setInterval(updateClock,1000);
 setInterval(renderTrash,3600000);
 setInterval(loadWeather,300000);
-setInterval(loadNews,900000);
+setInterval(loadNews,300000);
 setInterval(rotatePhoto,20000);
 </script>
 </body>
