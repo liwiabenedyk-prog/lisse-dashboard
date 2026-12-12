@@ -82,25 +82,25 @@ header{
 }
 .c-weather{--accent:#9bd8f2}
 /* Kompaktowy układ pogody — mieści prognozę w wysokości kafelka TV */
-.c-weather{padding:.75vw!important;gap:0}
-.c-weather .label{margin-top:0;font-size:clamp(11px,.88vw,16px)}
+.c-weather{padding:1vw!important;gap:0}
+.c-weather .label{margin-top:0;font-size:clamp(13px,1.05vw,19px)}
 .c-weather .wtop{margin:2px 0;gap:1vw;min-height:0}
-.c-weather .wxicon{font-size:clamp(34px,3.3vw,58px)}
-.c-weather .temp{font-size:clamp(38px,4vw,68px)}
-.c-weather .desc{font-size:clamp(11px,1vw,17px);margin-top:1px}
-.c-weather .chips{gap:4px;margin:2px 0 4px}
-.c-weather .chip{padding:3px 1px;border-radius:8px;font-size:clamp(8px,.66vw,11px)}
-.c-weather .chip b{font-size:clamp(11px,.9vw,15px);margin-top:1px}
-.c-weather .hours{flex:none;height:43px;min-height:43px;max-height:43px;gap:4px}
-.c-weather .hour{padding:2px 1px;border-radius:8px;font-size:clamp(9px,.68vw,12px);justify-content:center;gap:0}
-.c-weather .hour span{font-size:clamp(15px,1.35vw,23px);line-height:1}
-.c-weather .hour b{font-size:clamp(11px,.85vw,15px)}
-.c-weather .hour small{font-size:clamp(8px,.58vw,10px)}
-.c-weather .days{flex:none;height:37px;min-height:37px;gap:4px;margin-top:4px}
-.c-weather .day{padding:2px 4px;border-radius:8px;font-size:clamp(8px,.62vw,10px);gap:0 3px}
-.c-weather .day strong{font-size:clamp(9px,.7vw,12px)}
-.c-weather .day .dayicon{font-size:clamp(15px,1.25vw,21px)}
-.c-weather .day small{font-size:clamp(7px,.53vw,9px)}
+.c-weather .wxicon{font-size:clamp(44px,4.2vw,72px)}
+.c-weather .temp{font-size:clamp(48px,5vw,82px)}
+.c-weather .desc{font-size:clamp(14px,1.2vw,21px);margin-top:2px}
+.c-weather .chips{gap:6px;margin:5px 0 7px}
+.c-weather .chip{padding:6px 2px;border-radius:9px;font-size:clamp(10px,.82vw,14px)}
+.c-weather .chip b{font-size:clamp(14px,1.12vw,19px);margin-top:2px}
+.c-weather .hours{flex:none;height:68px;min-height:68px;max-height:68px;gap:6px}
+.c-weather .hour{padding:5px 2px;border-radius:9px;font-size:clamp(11px,.85vw,15px);justify-content:space-around;gap:1px}
+.c-weather .hour span{font-size:clamp(22px,1.9vw,32px);line-height:1}
+.c-weather .hour b{font-size:clamp(14px,1.1vw,19px)}
+.c-weather .hour small{font-size:clamp(9px,.7vw,12px)}
+.c-weather .days{flex:none;height:55px;min-height:55px;gap:6px;margin-top:6px}
+.c-weather .day{padding:5px 6px;border-radius:9px;font-size:clamp(10px,.8vw,13px);gap:2px 4px}
+.c-weather .day strong{font-size:clamp(12px,.95vw,16px)}
+.c-weather .day .dayicon{font-size:clamp(21px,1.7vw,29px)}
+.c-weather .day small{font-size:clamp(9px,.68vw,12px)}
 
 .c-news{--accent:#f28b86}
 .c-bus{--accent:#a9df9a}
@@ -116,7 +116,7 @@ header{
  font-size:clamp(calc(10px*var(--k)),calc(.8vw*var(--k)),calc(14px*var(--k)));color:var(--muted);
 }
 .chip b{display:block;color:white;font-size:clamp(calc(14px*var(--k)),calc(1.2vw*var(--k)),calc(23px*var(--k)));margin-top:2px}
-.hours{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;flex:1;min-height:0;min-height:76px;max-height:112px}
+.hours{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;flex:1;min-height:0;min-height:76px;max-height:112px}
 .days{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;min-height:62px}
 .day{background:linear-gradient(180deg,#ffffff1c,#ffffff0a);border:1px solid #ffffff20;border-radius:12px;padding:5px 7px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 6px;font-size:clamp(10px,.78vw,14px)}
 .day strong{font-size:clamp(12px,.95vw,17px)}
@@ -396,7 +396,7 @@ async function loadWeather(){
   let i=j.hourly.time.findIndex(t=>t>j.current.time);
   if(i<0)i=0;
   const cells=[];
-  for(let n=i;n<Math.min(i+6,j.hourly.time.length);n++){
+  for(let n=i;n<Math.min(i+4,j.hourly.time.length);n++){
    const [ic]=weatherCode(j.hourly.weather_code[n]);
    const h=j.hourly.time[n].slice(11,16);
    const rain=j.hourly.precipitation_probability[n];
