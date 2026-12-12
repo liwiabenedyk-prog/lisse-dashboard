@@ -81,26 +81,27 @@ header{
  letter-spacing:.08em;text-transform:uppercase;margin-top:.4vh;
 }
 .c-weather{--accent:#9bd8f2}
-/* Kompaktowy układ pogody — mieści prognozę w wysokości kafelka TV */
-.c-weather{padding:1vw!important;gap:0}
-.c-weather .label{margin-top:0;font-size:clamp(13px,1.05vw,19px)}
-.c-weather .wtop{margin:2px 0;gap:1vw;min-height:0}
-.c-weather .wxicon{font-size:clamp(44px,4.2vw,72px)}
-.c-weather .temp{font-size:clamp(48px,5vw,82px)}
-.c-weather .desc{font-size:clamp(14px,1.2vw,21px);margin-top:2px}
-.c-weather .chips{gap:6px;margin:5px 0 7px}
-.c-weather .chip{padding:6px 2px;border-radius:9px;font-size:clamp(10px,.82vw,14px)}
-.c-weather .chip b{font-size:clamp(14px,1.12vw,19px);margin-top:2px}
-.c-weather .hours{flex:none;height:68px;min-height:68px;max-height:68px;gap:6px}
-.c-weather .hour{padding:5px 2px;border-radius:9px;font-size:clamp(11px,.85vw,15px);justify-content:space-around;gap:1px}
-.c-weather .hour span{font-size:clamp(22px,1.9vw,32px);line-height:1}
-.c-weather .hour b{font-size:clamp(14px,1.1vw,19px)}
-.c-weather .hour small{font-size:clamp(9px,.7vw,12px)}
-.c-weather .days{flex:none;height:55px;min-height:55px;gap:6px;margin-top:6px}
-.c-weather .day{padding:5px 6px;border-radius:9px;font-size:clamp(10px,.8vw,13px);gap:2px 4px}
-.c-weather .day strong{font-size:clamp(12px,.95vw,16px)}
-.c-weather .day .dayicon{font-size:clamp(21px,1.7vw,29px)}
-.c-weather .day small{font-size:clamp(9px,.68vw,12px)}
+/* Pogoda TV: wyraźne dane bez nachodzenia sekcji */
+.c-weather{padding:9px!important;gap:3px;display:flex;flex-direction:column;min-height:0}
+.c-weather .label{margin:0;font-size:clamp(12px,.95vw,16px);line-height:1.15}
+.c-weather .wtop{margin:0;gap:10px;min-height:54px;flex:none}
+.c-weather .wxicon{font-size:clamp(42px,3.8vw,62px);line-height:1}
+.c-weather .temp{font-size:clamp(44px,4.2vw,66px);line-height:.95}
+.c-weather .desc{font-size:clamp(12px,1vw,17px);margin-top:2px;line-height:1.1}
+.c-weather .chips{flex:none;gap:4px;margin:0 0 2px}
+.c-weather .chip{padding:4px 1px;border-radius:8px;font-size:clamp(9px,.68vw,12px);line-height:1.1}
+.c-weather .chip b{font-size:clamp(12px,.95vw,16px);margin-top:2px}
+.c-weather .hours{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;flex:none;height:54px;min-height:54px;max-height:54px}
+.c-weather .hour{padding:3px 1px;border-radius:8px;font-size:clamp(10px,.72vw,13px);justify-content:space-around;gap:0;min-width:0}
+.c-weather .hour span{font-size:clamp(20px,1.55vw,27px);line-height:1}
+.c-weather .hour b{font-size:clamp(12px,.9vw,16px)}
+.c-weather .hour small{font-size:clamp(8px,.58vw,10px)}
+.c-weather .days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;flex:none;height:44px;min-height:44px;max-height:44px;margin:0}
+.c-weather .day{padding:3px 5px;border-radius:8px;font-size:clamp(9px,.68vw,12px);gap:1px 3px;min-width:0}
+.c-weather .day strong{font-size:clamp(10px,.78vw,14px)}
+.c-weather .day .dayicon{font-size:clamp(18px,1.4vw,24px)}
+.c-weather .day small{font-size:clamp(8px,.58vw,10px);white-space:nowrap}
+
 
 .c-news{--accent:#f28b86}
 .c-bus{--accent:#a9df9a}
