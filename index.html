@@ -146,6 +146,8 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
 @media(max-width:900px){
  #app{display:block;height:auto;min-height:100vh;padding:38px 12px 12px}
  header{margin-bottom:14px}
+ .clock-row{display:flex;align-items:center;gap:2vw;flex-wrap:wrap}
+ .laura-joke{font-size:clamp(22px,2.5vw,42px);font-weight:900;letter-spacing:.02em;color:#ffe08a;text-shadow:0 3px 0 #7b1728,0 5px 16px #000;transform:rotate(-2deg);white-space:nowrap}
  .clock{font-size:calc(52px*var(--k))}
  .main,.bottom{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:12px}
  .bottom .card{padding:16px}
@@ -167,8 +169,11 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
 
 <header>
  <div>
-  <div class="clock" id="clock">--:--</div>
-  <div class="date" id="date">Ładowanie daty…</div>
+   <div class="clock-row">
+    <div class="clock" id="clock">--:--</div>
+    <div class="laura-joke">LAURA — MAŁPA PASKUDNA 🙈</div>
+   </div>
+   <div class="date" id="date">Ładowanie daty…</div>
  </div>
  <div>
   <div class="place">🎄 Lisse, Holandia</div>
