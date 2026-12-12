@@ -114,6 +114,9 @@ header{
 .sub{font-size:clamp(calc(12px*var(--k)),calc(.9vw*var(--k)),calc(16px*var(--k)));color:var(--muted);margin-top:7px;line-height:1.4}
 a{color:var(--gold)}
 .radio{display:flex;align-items:center;gap:15px;margin-top:15px}
+.stationpick{display:flex;gap:8px;margin-top:7px;flex-wrap:wrap}
+button.station{width:auto;height:auto;border:1px solid #ffffff55;border-radius:18px;padding:7px 12px;background:#ffffff18;color:white;font-size:clamp(11px, .9vw, 15px);font-weight:bold}
+button.station.active{background:#ffda8b;color:#142234;border-color:#ffda8b}
 button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:#142234;font-size:calc(22px*var(--k));cursor:pointer}
 .radio strong{font-size:clamp(calc(21px*var(--k)),calc(1.7vw*var(--k)),calc(30px*var(--k)))}
 .status{
@@ -218,10 +221,15 @@ body:before{background:linear-gradient(180deg,rgba(2,9,20,.12),rgba(2,9,20,.34))
 
  <div class="card c-radio">
   <div class="label">📻 Radio internetowe</div>
-  <div class="radio">
+  <div class="sub" style="margin-top:10px">Wybierz stację:</div>
+  <div class="stationpick">
+   <button class="station active" id="stationMaxx" type="button">RMF MAXX</button>
+   <button class="station" id="stationKpop" type="button">RMF K-POP</button>
+  </div>
+  <div class="radio" style="margin-top:10px">
    <button id="play" aria-label="Odtwórz">▶</button>
    <div>
-    <strong>RMF MAXX</strong>
+    <strong id="radioName">RMF MAXX</strong>
     <div class="sub" id="radiostatus">Naciśnij Play</div>
    </div>
   </div>
@@ -441,29 +449,46 @@ function rotatePhoto(tries=0){
 }
 
 const audio=$('audio');
-$('play').addEventListener('click',async()=>{
+const stations={
+ maxx:{name:'RMF MAXX',url:STREAM},
+ kpop:{name:'RMF K-POP',url:'https://rs8-krk2-cyfronet.rmfstream.pl/GAMEMUSIC'}
+};
+let selectedStation='maxx';
+function chooseStation(key){
+ const wasPlaying=!!audio.getAttribute('src')&&!audio.paused;
+ audio.pause();audio.removeAttribute('src');audio.load();
+ selectedStation=key;
+ $('stationMaxx').classList.toggle('active',key==='maxx');
+ $('stationKpop').classList.toggle('active',key==='kpop');
+ $('radioName').textContent=stations[key].name;
+ $('play').textContent='▶';
+ $('play').setAttribute('aria-label','Odtwórz');
+ $('radiostatus').textContent=wasPlaying?'Zmieniono stację — naciśnij Play':'Naciśnij Play';
+ if(wasPlaying)startRadio();
+}
+async function startRadio(){
  try{
-  if(!audio.getAttribute('src')){
-   /* zawsze startuj „na żywo”, a nie od starego bufora */
-   audio.src=STREAM;
-   audio.load();
-   await audio.play();
-   $('play').textContent='Ⅱ';
-   $('play').setAttribute('aria-label','Pauza');
-   $('radiostatus').textContent='Odtwarzanie na żywo';
-  }else{
-   audio.pause();
-   audio.removeAttribute('src');
-   audio.load();
-   $('play').textContent='▶';
-   $('play').setAttribute('aria-label','Odtwórz');
-   $('radiostatus').textContent='Wstrzymano';
-  }
+  audio.src=stations[selectedStation].url;
+  audio.load();
+  await audio.play();
+  $('play').textContent='Ⅱ';
+  $('play').setAttribute('aria-label','Pauza');
+  $('radiostatus').textContent='Odtwarzanie na żywo';
  }catch(e){
   $('radiostatus').textContent='Nie udało się uruchomić radia';
  }
+}
+$('stationMaxx').addEventListener('click',()=>chooseStation('maxx'));
+$('stationKpop').addEventListener('click',()=>chooseStation('kpop'));
+$('play').addEventListener('click',async()=>{
+ if(!audio.getAttribute('src')||audio.paused)await startRadio();
+ else{
+  audio.pause();
+  $('play').textContent='▶';
+  $('play').setAttribute('aria-label','Odtwórz');
+  $('radiostatus').textContent='Wstrzymano';
+ }
 });
-
 audio.addEventListener('error',()=>{
  if(!audio.getAttribute('src'))return;
  $('radiostatus').textContent='Strumień niedostępny';
