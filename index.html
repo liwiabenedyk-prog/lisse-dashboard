@@ -135,9 +135,9 @@ button.station{width:auto;height:auto;border:1px solid #ffffff55;border-radius:1
 button.station.active{background:#ffda8b;color:#142234;border-color:#ffda8b}
 button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:#142234;font-size:calc(22px*var(--k));cursor:pointer}
 .radio strong{font-size:clamp(calc(21px*var(--k)),calc(1.7vw*var(--k)),calc(30px*var(--k)))}
-.song-button{width:auto;height:auto;border-radius:18px;padding:7px 12px;background:#ffe08a;color:#142234;font-size:clamp(11px,.9vw,15px);font-weight:900;margin:0;}
-.song-frame{display:none;width:100%;aspect-ratio:16/9;margin-top:10px;border:0;border-radius:12px;background:#000;}
-.song-link{display:block;color:#ffe08a;font-size:13px;margin-top:7px;}
+
+
+
 .status{
  position:fixed;right:12px;top:10px;background:var(--glass);
  border:1px solid var(--line);border-radius:30px;
@@ -260,10 +260,7 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
    <button class="station active" id="stationMaxx" type="button">RMF MAXX</button>
    <button class="station" id="stationKpop" type="button">RMF K-POP</button>
    <button class="station" id="stationSwieta" type="button">🎄 RMF ŚWIĘTA</button>
-   <button class="song-button" id="songPlay" type="button">🎵 Piosenka</button>
   </div>
-  <iframe class="song-frame" id="songFrame" title="Odtwarzacz YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
-  <a class="song-link" href="https://youtu.be/nWv8QO-P-Fw?is=z1HHMpj0S4juwjOa" target="_blank" rel="noopener">Otwórz piosenkę w YouTube ↗</a>
  </div>
 </section>
 </div>
@@ -533,14 +530,7 @@ async function startRadio(){
   $('radiostatus').textContent='Nie udało się uruchomić radia';
  }
 }
-$('songPlay').addEventListener('click',()=>{
- audio.pause();
- audio.removeAttribute('src');
- audio.load();
- $('play').textContent='▶';
- $('radiostatus').textContent='Otwieram piosenkę w YouTube…';
- window.open('https://www.youtube.com/watch?v=nWv8QO-P-Fw','_blank');
-});
+
 $('stationMaxx').addEventListener('click',()=>chooseStation('maxx'));
 $('stationKpop').addEventListener('click',()=>chooseStation('kpop'));
 $('stationSwieta').addEventListener('click',()=>chooseStation('swieta'));
