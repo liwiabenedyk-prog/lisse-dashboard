@@ -127,8 +127,13 @@ header{
 .photo:before{content:"";position:absolute;inset:-18px;background-image:var(--photo-bg);background-size:cover;background-position:center;filter:blur(16px) brightness(.48);transform:scale(1.08);z-index:-1}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center center;background:transparent;display:block;transition:opacity .35s}
 .phototext{position:absolute;bottom:12px;left:15px;font-size:clamp(calc(16px*var(--k)),calc(1.4vw*var(--k)),calc(24px*var(--k)));font-weight:bold;text-shadow:0 2px 8px #000;background:#0006;padding:4px 12px;border-radius:20px}
-.bottom{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:1vw;min-height:0}
+.bottom{display:grid;grid-template-columns:1.25fr 1fr 1fr .72fr;gap:1vw;min-height:0}
 .bottom .card{padding:1vw}
+.c-instagram{--accent:#e7a0c8}
+.insta-link{display:flex;flex:1;min-height:0;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:#fff;text-align:center;border-radius:15px;background:linear-gradient(145deg,#833ab4aa,#fd1d1d66,#fcb04555);border:1px solid #ffffff35;margin-top:8px;padding:10px}
+.insta-icon{width:clamp(34px,3vw,54px);height:clamp(34px,3vw,54px);border:3px solid white;border-radius:12px;display:grid;place-items:center;font-size:clamp(22px,2vw,34px);line-height:1;text-shadow:0 2px 8px #0008}
+.insta-link strong{font-size:clamp(12px,.95vw,17px);overflow-wrap:anywhere}
+.insta-link small{font-size:clamp(10px,.72vw,13px);color:#fff}
 .c-matches{--accent:#f4d58a}
 .match-list{display:flex;flex-direction:column;gap:7px;margin-top:8px;overflow:hidden}
 .match-item{padding:7px 9px;border-radius:10px;background:#ffffff16;border-left:3px solid var(--match-color,#ffd36b);font-size:clamp(10px,.78vw,14px);line-height:1.22}
@@ -278,6 +283,15 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
    <button class="station" id="stationKpop" type="button">RMF K-POP</button>
    <button class="station" id="stationSwieta" type="button">🎄 RMF ŚWIĘTA</button>
   </div>
+ </div>
+
+ <div class="card c-instagram">
+  <div class="label">📸 Instagram</div>
+  <a class="insta-link" href="https://www.instagram.com/nataliaa_juszynska?bqrl=MWkwZHMwMGo5djZzdA==" target="_blank" rel="noopener noreferrer" aria-label="Otwórz profil na Instagramie">
+   <span class="insta-icon">◎</span>
+   <strong>@nataliaa_juszynska</strong>
+   <small>Otwórz profil ↗</small>
+  </a>
  </div>
 </section>
 </div>
