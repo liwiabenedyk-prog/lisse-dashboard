@@ -113,8 +113,16 @@ header{
 .photo{padding:0;position:relative;display:block;--accent:#ffda8b}
 .photo img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .7s}
 .phototext{position:absolute;bottom:12px;left:15px;font-size:clamp(calc(16px*var(--k)),calc(1.4vw*var(--k)),calc(24px*var(--k)));font-weight:bold;text-shadow:0 2px 8px #000;background:#0006;padding:4px 12px;border-radius:20px}
-.bottom{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.2vw;min-height:0}
-.bottom .card{padding:1.2vw}
+.bottom{display:grid;grid-template-columns:1fr 1fr 1fr 1.15fr;gap:1vw;min-height:0}
+.bottom .card{padding:1vw}
+.c-matches{--accent:#ffd36b}
+.match-list{display:flex;flex-direction:column;gap:7px;margin-top:8px;overflow:hidden}
+.match-item{padding:7px 9px;border-radius:10px;background:#ffffff16;border-left:3px solid var(--match-color,#ffd36b);font-size:clamp(10px,.78vw,14px);line-height:1.22}
+.match-top{display:flex;justify-content:space-between;gap:6px;color:#ffe4a0;font-weight:bold}
+.match-teams{font-weight:bold;margin:3px 0}
+.match-tv{color:#d9f6df}
+.match-note{font-size:clamp(9px,.68vw,12px);color:#e5e9f2;margin-top:3px}
+.match-foot{font-size:clamp(9px,.65vw,11px);color:var(--muted);margin-top:auto;padding-top:5px}
 .big{font-size:clamp(calc(22px*var(--k)),calc(1.8vw*var(--k)),calc(32px*var(--k)));font-weight:bold;margin-top:12px}
 .sub{font-size:clamp(calc(12px*var(--k)),calc(.9vw*var(--k)),calc(16px*var(--k)));color:var(--muted);margin-top:7px;line-height:1.4}
 .trash-list{display:flex;flex-direction:column;gap:9px;margin-top:8px}
@@ -140,6 +148,8 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
  header{margin-bottom:14px}
  .clock{font-size:calc(52px*var(--k))}
  .main,.bottom{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:12px}
+ .bottom .card{padding:16px}
+ .match-item{font-size:14px}
  .card{padding:16px;min-height:180px}
  .photo{height:260px}
  .photo img{height:260px}
@@ -221,6 +231,33 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
   <div class="sub">
    <a href="https://www.meerlanden.nl/" target="_blank" rel="noopener">Kalendarz Meerlanden ↗</a>
   </div>
+ </div>
+
+ <div class="card c-matches">
+  <div class="label">⚽ Najbliższe mecze</div>
+  <div class="match-list">
+   <div class="match-item" style="--match-color:#e8c34a">
+    <div class="match-top"><span>🇵🇱 STAL MIELEC</span><span>13.12 · 12:00</span></div>
+    <div class="match-teams">Stal – Unia Skierniewice</div>
+    <div class="match-tv">📺 TVP Sport online</div>
+   </div>
+   <div class="match-item" style="--match-color:#e75b65">
+    <div class="match-top"><span>🇮🇹 AS ROMA</span><span>13.12 · 12:30</span></div>
+    <div class="match-teams">Lazio – Roma</div>
+    <div class="match-tv">📺 Eleven Sports 1</div>
+   </div>
+   <div class="match-item" style="--match-color:#e8c34a">
+    <div class="match-top"><span>🇳🇱 AJAX</span><span>13.12 · 20:00</span></div>
+    <div class="match-teams">Ajax – SC Cambuur</div>
+    <div class="match-tv">📺 Brak potwierdzonej transmisji w Polsce</div>
+   </div>
+   <div class="match-item" style="--match-color:#e75b65">
+    <div class="match-top"><span>🇮🇹 JUVENTUS</span><span>14.12 · 20:45</span></div>
+    <div class="match-teams">Juventus – Monza</div>
+    <div class="match-tv">📺 Eleven Sports 1 · Polsat Sport 2</div>
+   </div>
+  </div>
+  <div class="match-foot">Godziny polskie · plan aktualny na 12.12.2026</div>
  </div>
 
  <div class="card c-radio">
