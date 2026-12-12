@@ -462,22 +462,31 @@ const photos=[
  '../IMG_6059.jpeg','../IMG_6477.jpeg','../IMG_6859.jpeg'
 ];
 let photoIndex=0;
+let photoChanging=false;
 
-function rotatePhoto(tries=0){
+async function rotatePhoto(){
+ if(photoChanging)return;
+ photoChanging=true;
  const img=$('familyPhoto');
- img.style.opacity=0;
- setTimeout(()=>{
-  photoIndex=(photoIndex+1)%photos.length;
-  img.onload=()=>{img.style.opacity=1;};
-  /* brakujące zdjęcie → przeskocz do następnego */
-  img.onerror=()=>{
-   if(tries<photos.length)rotatePhoto(tries+1);
-   else img.style.opacity=1;
-  };
-  img.src='zdjecia/'+photos[photoIndex];
- },600);
+ for(let attempt=0;attempt<photos.length;attempt++){
+  const next=(photoIndex+1+attempt)%photos.length;
+  const candidate=new Image();
+  candidate.decoding='async';
+  candidate.src='zdjecia/'+photos[next];
+  try{
+   if(candidate.decode) await candidate.decode();
+   else await new Promise((resolve,reject)=>{candidate.onload=resolve;candidate.onerror=reject;});
+   img.style.opacity=0;
+   await new Promise(resolve=>setTimeout(resolve,250));
+   img.src=candidate.src;
+   img.style.opacity=1;
+   photoIndex=next;
+   photoChanging=false;
+   return;
+  }catch(e){}
+ }
+ photoChanging=false;
 }
-
 const audio=$('audio');
 const stations={
  maxx:{name:'RMF MAXX',url:STREAM},
