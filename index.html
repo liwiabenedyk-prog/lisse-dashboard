@@ -534,22 +534,12 @@ async function startRadio(){
  }
 }
 $('songPlay').addEventListener('click',()=>{
- const frame=$('songFrame');
- const playing=frame.style.display==='block';
- if(playing){
-  frame.src='';
-  frame.style.display='none';
-  $('songPlay').textContent='🎵 Odtwórz wybraną piosenkę';
-  return;
- }
  audio.pause();
  audio.removeAttribute('src');
  audio.load();
  $('play').textContent='▶';
- $('radiostatus').textContent='Odtwarzanie piosenki z YouTube';
- frame.src='https://www.youtube-nocookie.com/embed/nWv8QO-P-Fw?autoplay=1&rel=0';
- frame.style.display='block';
- $('songPlay').textContent='■ Zatrzymaj piosenkę';
+ $('radiostatus').textContent='Otwieram piosenkę w YouTube…';
+ window.open('https://www.youtube.com/watch?v=nWv8QO-P-Fw','_blank');
 });
 $('stationMaxx').addEventListener('click',()=>chooseStation('maxx'));
 $('stationKpop').addEventListener('click',()=>chooseStation('kpop'));
