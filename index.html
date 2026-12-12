@@ -249,6 +249,7 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
   <div class="stationpick">
    <button class="station active" id="stationMaxx" type="button">RMF MAXX</button>
    <button class="station" id="stationKpop" type="button">RMF K-POP</button>
+   <button class="station" id="stationSwieta" type="button">🎄 RMF ŚWIĘTA</button>
   </div>
   <div class="radio" style="margin-top:10px">
    <button id="play" aria-label="Odtwórz">▶</button>
@@ -485,7 +486,8 @@ function rotatePhoto(tries=0){
 const audio=$('audio');
 const stations={
  maxx:{name:'RMF MAXX',url:STREAM},
- kpop:{name:'RMF K-POP',url:'https://rs8-krk2-cyfronet.rmfstream.pl/GAMEMUSIC'}
+ kpop:{name:'RMF K-POP',url:'https://rs8-krk2-cyfronet.rmfstream.pl/GAMEMUSIC'},
+ swieta:{name:'RMF ŚWIĘTA 🎄',url:'https://getradio.reconv.pl/rmfon?s=rmf-swieta'}
 };
 let selectedStation='maxx';
 function chooseStation(key){
@@ -494,6 +496,7 @@ function chooseStation(key){
  selectedStation=key;
  $('stationMaxx').classList.toggle('active',key==='maxx');
  $('stationKpop').classList.toggle('active',key==='kpop');
+ $('stationSwieta').classList.toggle('active',key==='swieta');
  $('radioName').textContent=stations[key].name;
  $('play').textContent='▶';
  $('play').setAttribute('aria-label','Odtwórz');
@@ -514,6 +517,7 @@ async function startRadio(){
 }
 $('stationMaxx').addEventListener('click',()=>chooseStation('maxx'));
 $('stationKpop').addEventListener('click',()=>chooseStation('kpop'));
+$('stationSwieta').addEventListener('click',()=>chooseStation('swieta'));
 $('play').addEventListener('click',async()=>{
  if(!audio.getAttribute('src')||audio.paused)await startRadio();
  else{
