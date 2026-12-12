@@ -112,6 +112,12 @@ header{
 .bottom .card{padding:1.2vw}
 .big{font-size:clamp(calc(22px*var(--k)),calc(1.8vw*var(--k)),calc(32px*var(--k)));font-weight:bold;margin-top:12px}
 .sub{font-size:clamp(calc(12px*var(--k)),calc(.9vw*var(--k)),calc(16px*var(--k)));color:var(--muted);margin-top:7px;line-height:1.4}
+.trash-list{display:flex;flex-direction:column;gap:9px;margin-top:8px}
+.trash-row{display:flex;align-items:center;gap:10px;font-size:clamp(calc(13px*var(--k)),calc(1vw*var(--k)),calc(18px*var(--k)));font-weight:bold}
+.trash-bin{width:28px;height:30px;flex:0 0 28px;color:var(--bin-color);filter:drop-shadow(0 0 5px color-mix(in srgb,var(--bin-color),transparent 45%))}
+.trash-bin svg{width:100%;height:100%;display:block}
+.trash-date{color:var(--muted);min-width:54px}
+.trash-kind{color:white}
 a{color:var(--gold)}
 .radio{display:flex;align-items:center;gap:15px;margin-top:15px}
 .stationpick{display:flex;gap:8px;margin-top:7px;flex-wrap:wrap}
@@ -270,8 +276,18 @@ function updateClock(){
 function renderTrash(){
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(new Date());
  const next=TRASH.filter(x=>x[0]>=today).slice(0,3);
+ const colors=[
+  {match:/papier/i,color:'#58baff'},
+  {match:/gft|bio/i,color:'#54d68b'},
+  {match:/pbd|pmd|plastic|blik/i,color:'#ffad4d'}
+ ];
+ const bin='<svg viewBox="0 0 24 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V3h6v3m-10 0 1.2 19h11.6L19 6M10 10v11m4-11v11"/></svg>';
+ $('trash').className='trash-list';
  $('trash').innerHTML=next.length
-  ? next.map(x=>x[0].slice(8,10)+'.'+x[0].slice(5,7)+' – '+x[1]).join('<br>')
+  ? next.map(x=>{
+    const color=(colors.find(c=>c.match.test(x[1]))||{color:'#c6ccd8'}).color;
+    return '<div class="trash-row" style="--bin-color:'+color+'"><span class="trash-bin">'+bin+'</span><span class="trash-date">'+x[0].slice(8,10)+'.'+x[0].slice(5,7)+'</span><span class="trash-kind">'+x[1]+'</span></div>';
+   }).join('')
   : 'Brak dat — uzupełnij listę TRASH w kodzie';
 }
 
