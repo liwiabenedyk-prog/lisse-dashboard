@@ -67,14 +67,22 @@ header{
  display:flex;flex-direction:column;
 }
 .card:before{
- content:"";position:absolute;inset:0 0 auto;height:3px;
- background:linear-gradient(90deg,transparent,var(--accent),#fff1c2,var(--accent),transparent);
- opacity:.9;pointer-events:none;
+ content:"";position:absolute;inset:0 0 auto;height:4px;
+ background:linear-gradient(90deg,transparent,#b82f3b 18%,#f4d58a 38%,#3f9a68 62%,#f4d58a 82%,transparent);
+ opacity:.95;pointer-events:none;
 }
 .card:after{
- content:"✦";position:absolute;top:8px;right:13px;
- color:var(--accent);font-size:18px;opacity:.5;
- text-shadow:0 0 12px var(--accent);pointer-events:none;
+ content:"❄";position:absolute;top:9px;right:14px;
+ color:var(--accent);font-size:23px;opacity:.52;
+ text-shadow:0 0 13px var(--accent);pointer-events:none;
+}
+.card{
+ background-image:
+  radial-gradient(circle at 5% 100%,rgba(255,255,255,.055),transparent 30%),
+  radial-gradient(circle at 100% 0%,rgba(244,213,138,.10),transparent 34%),
+  linear-gradient(145deg,rgba(15,63,48,.94),rgba(8,29,28,.94) 58%,rgba(54,18,27,.92));
+ border-color:rgba(244,213,138,.68);
+ box-shadow:inset 0 3px 0 rgba(244,213,138,.22),inset 0 0 26px rgba(244,213,138,.09),0 12px 32px #0008;
 }
 .label{
  font-size:clamp(calc(14px*var(--k)),calc(1.05vw*var(--k)),calc(20px*var(--k)));font-weight:bold;color:var(--accent);
