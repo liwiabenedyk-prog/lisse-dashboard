@@ -72,9 +72,14 @@ header{
  opacity:.95;pointer-events:none;
 }
 .card:after{
- content:"🎅";position:absolute;top:3px;right:10px;
- color:var(--accent);font-size:25px;opacity:.9;
- text-shadow:0 0 13px var(--accent);pointer-events:none;
+ content:"";position:absolute;top:7px;right:13px;width:34px;height:31px;
+ background:
+  radial-gradient(circle at 84% 13%,#fff 0 5px,transparent 5.8px),
+  linear-gradient(to bottom,transparent 72%,#fff 72% 100%),
+  linear-gradient(135deg,#d71932 0%,#f0444e 58%,#a90e25 100%);
+ clip-path:polygon(0 100%,12% 58%,39% 25%,72% 7%,87% 14%,100% 31%,82% 100%);
+ filter:drop-shadow(0 2px 3px #0009);
+ pointer-events:none;z-index:2;
 }
 .card{
  background-image:
