@@ -192,6 +192,7 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
 .yt-heading{font-size:clamp(12px,.9vw,16px);font-weight:bold;color:var(--gold);margin-top:12px;margin-bottom:6px}
 .yt-player{width:100%;aspect-ratio:16/9;min-height:110px;max-height:175px;overflow:hidden;border-radius:12px;background:#000;box-shadow:0 4px 14px #0006}
 .yt-player iframe{display:block;width:100%;height:100%;border:0}
+.yt-player[hidden]{display:none}
 
 
 
@@ -316,13 +317,13 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
   <audio id="audio" preload="none"></audio>
   <div class="stationpick">
    <button class="station active" id="stationMaxx" type="button">RMF MAXX</button>
-   <button class="station" id="stationClassic" type="button">RMF CLASSIC</button>
+   <button class="station" id="youtubeButton" type="button">▶ YouTube</button>
    <button class="station" id="stationSwieta" type="button">🎄 RMF ŚWIĘTA</button>
   </div>
   <div class="yt-heading">🎵 YouTube · playlista próbna</div>
-  <div class="yt-player">
-   <iframe
-    src="https://www.youtube-nocookie.com/embed/QfY50zEalz8?playlist=nWv8QO-P-Fw%2CQfY50zEalz8&loop=1&controls=1&rel=0&playsinline=1"
+  <div class="yt-player" id="ytPlayer" hidden>
+   <iframe id="ytFrame"
+    data-src="https://www.youtube-nocookie.com/embed/QfY50zEalz8?playlist=nWv8QO-P-Fw%2CQfY50zEalz8&loop=1&controls=1&rel=0&playsinline=1"
     title="YouTube — playlista próbna"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     referrerpolicy="strict-origin-when-cross-origin"
@@ -602,9 +603,11 @@ let selectedStation='maxx';
 function chooseStation(key){
  const wasPlaying=!!audio.getAttribute('src')&&!audio.paused;
  audio.pause();audio.removeAttribute('src');audio.load();
+ $('ytPlayer').hidden=true;
+ $('ytFrame').src='';
  selectedStation=key;
  $('stationMaxx').classList.toggle('active',key==='maxx');
- $('stationClassic').classList.toggle('active',key==='classic');
+ $('youtubeButton').classList.remove('active');
  $('stationSwieta').classList.toggle('active',key==='swieta');
  $('radioName').textContent=stations[key].name;
  $('play').textContent='▶';
@@ -626,7 +629,22 @@ async function startRadio(){
 }
 
 $('stationMaxx').addEventListener('click',()=>chooseStation('maxx'));
-$('stationClassic').addEventListener('click',()=>chooseStation('classic'));
+$('youtubeButton').addEventListener('click',()=>{
+ audio.pause();audio.removeAttribute('src');audio.load();
+ $('stationMaxx').classList.remove('active');
+ $('stationSwieta').classList.remove('active');
+ $('youtubeButton').classList.add('active');
+ $('radioName').textContent='YouTube · playlista';
+ $('radiostatus').textContent='Odtwarzanie w panelu poniżej';
+ $('play').textContent='▶';
+ $('ytPlayer').hidden=false;
+ const frame=$('ytFrame');
+ if(!frame.src || frame.src==='about:blank'){
+  frame.src=frame.dataset.src+'&autoplay=1';
+ }else{
+  frame.src=frame.dataset.src+'&autoplay=1';
+ }
+});
 $('stationSwieta').addEventListener('click',()=>chooseStation('swieta'));
 $('play').addEventListener('click',async()=>{
  if(!audio.getAttribute('src')||audio.paused)await startRadio();
