@@ -193,6 +193,11 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
 .yt-player{width:100%;aspect-ratio:16/9;min-height:110px;max-height:175px;overflow:hidden;border-radius:12px;background:#000;box-shadow:0 4px 14px #0006}
 .yt-player iframe{display:block;width:100%;height:100%;border:0}
 .yt-player[hidden]{display:none}
+.c-radio.youtube-mode .radio,.c-radio.youtube-mode #audio{display:none}
+.c-radio.youtube-mode .stationpick button:not(#youtubeButton){display:none}
+.c-radio.youtube-mode .yt-heading{display:none}
+.c-radio.youtube-mode .yt-player{display:block;flex:1;min-height:105px;max-height:none;aspect-ratio:16/9;margin-top:8px}
+.c-radio.youtube-mode #youtubeButton{background:#ffda8b;color:#142234;border-color:#ffda8b}
 
 
 
@@ -605,6 +610,7 @@ function chooseStation(key){
  audio.pause();audio.removeAttribute('src');audio.load();
  $('ytPlayer').hidden=true;
  $('ytFrame').src='';
+ $('ytPlayer').parentElement.classList.remove('youtube-mode');
  selectedStation=key;
  $('stationMaxx').classList.toggle('active',key==='maxx');
  $('youtubeButton').classList.remove('active');
@@ -635,15 +641,12 @@ $('youtubeButton').addEventListener('click',()=>{
  $('stationSwieta').classList.remove('active');
  $('youtubeButton').classList.add('active');
  $('radioName').textContent='YouTube · playlista';
- $('radiostatus').textContent='Odtwarzanie w panelu poniżej';
+ $('radiostatus').textContent='Uruchom odtwarzanie w oknie YouTube';
  $('play').textContent='▶';
  $('ytPlayer').hidden=false;
+ $('ytPlayer').parentElement.classList.add('youtube-mode');
  const frame=$('ytFrame');
- if(!frame.src || frame.src==='about:blank'){
-  frame.src=frame.dataset.src+'&autoplay=1';
- }else{
-  frame.src=frame.dataset.src+'&autoplay=1';
- }
+ frame.src=frame.dataset.src+'&autoplay=1';
 });
 $('stationSwieta').addEventListener('click',()=>chooseStation('swieta'));
 $('play').addEventListener('click',async()=>{
