@@ -189,6 +189,9 @@ button.station{width:auto;height:auto;border:1px solid #ffffff55;border-radius:1
 button.station.active{background:#ffda8b;color:#142234;border-color:#ffda8b}
 button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:#142234;font-size:calc(22px*var(--k));cursor:pointer}
 .radio strong{font-size:clamp(calc(21px*var(--k)),calc(1.7vw*var(--k)),calc(30px*var(--k)))}
+.yt-heading{font-size:clamp(12px,.9vw,16px);font-weight:bold;color:var(--gold);margin-top:12px;margin-bottom:6px}
+.yt-player{width:100%;aspect-ratio:16/9;min-height:110px;max-height:175px;overflow:hidden;border-radius:12px;background:#000;box-shadow:0 4px 14px #0006}
+.yt-player iframe{display:block;width:100%;height:100%;border:0}
 
 
 
@@ -315,6 +318,16 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
    <button class="station active" id="stationMaxx" type="button">RMF MAXX</button>
    <button class="station" id="stationClassic" type="button">RMF CLASSIC</button>
    <button class="station" id="stationSwieta" type="button">🎄 RMF ŚWIĘTA</button>
+  </div>
+  <div class="yt-heading">🎵 YouTube · playlista próbna</div>
+  <div class="yt-player">
+   <iframe
+    src="https://www.youtube-nocookie.com/embed/QfY50zEalz8?playlist=nWv8QO-P-Fw%2CQfY50zEalz8&loop=1&controls=1&rel=0&playsinline=1"
+    title="YouTube — playlista próbna"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+   </iframe>
   </div>
  </div>
 
