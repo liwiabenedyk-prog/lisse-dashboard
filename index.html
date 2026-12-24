@@ -250,14 +250,21 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
   gap:.45vh;
   padding:6px 1.5vw 12px;
  }
- .main{grid-template-columns:repeat(4,minmax(0,1fr));gap:1vw;align-items:stretch}
- .main>.card{width:100%;height:100%;min-width:0;min-height:0}
- .main>.c-radio{display:flex;flex-direction:column;justify-content:flex-start;padding:14px}
- .main>.c-radio .radio{margin-top:12px}
- .main>.c-radio .stationpick{margin-top:12px}
- .main>.c-radio .yt-heading{display:none}
- .main>.c-radio .yt-player{display:none!important}
- .main>.c-radio.youtube-mode .radio{display:flex}
+ .main{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.8vw;align-items:stretch}
+ .weather-radio-group{display:grid;grid-template-rows:minmax(0,1.45fr) minmax(0,1fr);gap:1vw;min-width:0;min-height:0}
+ .weather-radio-group>.card{width:100%;height:100%;min-width:0;min-height:0;justify-self:stretch;align-self:stretch}
+ .main>.c-news,.main>.photo{width:90%;height:88%;justify-self:center;align-self:center;min-width:0;min-height:0}
+ .weather-radio-group>.c-radio{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:12px;gap:4px}
+ .weather-radio-group>.c-radio .label{font-size:clamp(14px,1vw,20px);margin:0}
+ .weather-radio-group>.c-radio .sub{font-size:clamp(11px,.8vw,15px);margin:4px 0!important}
+ .weather-radio-group>.c-radio .radio{margin:2px 0!important;gap:10px}
+ .weather-radio-group>.c-radio .radio strong{font-size:clamp(16px,1.2vw,23px)}
+ .weather-radio-group>.c-radio .stationpick{margin:5px 0 0;gap:5px}
+ .weather-radio-group>.c-radio button{width:38px;height:38px;font-size:18px}
+ .weather-radio-group>.c-radio button.station{width:auto;height:auto;padding:6px 8px;font-size:clamp(9px,.68vw,13px)}
+ .weather-radio-group>.c-radio .yt-heading{display:none}
+ .weather-radio-group>.c-radio .yt-player{display:none!important}
+ .weather-radio-group>.c-radio.youtube-mode .radio{display:flex}
  .bottom{display:none!important}
  .bottom{grid-template-columns:1fr;gap:0;min-height:0}
  .bottom .c-radio{
@@ -282,8 +289,8 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
  .bottom .c-radio .yt-player{display:none!important}
  .bottom .c-radio.youtube-mode .radio{display:flex}
  /* Mniejsze karty z większym oddechem dookoła i między sobą. */
- .main{gap:2vw;align-items:center}
- .main>.card{width:90%;height:88%;justify-self:center;align-self:center}
+ .main{gap:1.8vw;align-items:stretch}
+ .main>.c-news,.main>.photo{width:90%;height:88%;justify-self:center;align-self:center}
 }
 
 </style>
@@ -308,6 +315,7 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
 </header>
 
 <section class="main">
+ <div class="weather-radio-group">
  <div class="card c-weather">
   <div class="label">🌦️ Pogoda · Lisse</div>
   <div class="wtop">
@@ -325,21 +333,6 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
   </div>
   <div class="hours" id="hours"></div>
   <div class="days" id="days"></div>
- </div>
-
- 
-
- <div class="card c-news">
-  <div class="label">🇵🇱 Wiadomości z Polski</div>
-  <div class="newslist" id="news">
-   <div class="newsitem">Pobieranie wiadomości…</div>
-  </div>
-  <div class="newssource" id="newsstatus">WP.pl · Polsat News</div>
- </div>
-
- <div class="card photo">
-  <img id="familyPhoto" src="zdjecia/IMG_2596.jpeg" alt="Rodzinne zdjęcie">
-  <div class="phototext">Nasze chwile ❤️</div>
  </div>
  <div class="card c-radio">
   <div class="label">📻 Radio internetowe</div>
@@ -367,6 +360,21 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
     allowfullscreen>
    </iframe>
   </div>
+ </div>
+
+ </div>
+
+ <div class="card c-news">
+  <div class="label">🇵🇱 Wiadomości z Polski</div>
+  <div class="newslist" id="news">
+   <div class="newsitem">Pobieranie wiadomości…</div>
+  </div>
+  <div class="newssource" id="newsstatus">WP.pl · Polsat News</div>
+ </div>
+
+ <div class="card photo">
+  <img id="familyPhoto" src="zdjecia/IMG_2596.jpeg" alt="Rodzinne zdjęcie">
+  <div class="phototext">Nasze chwile ❤️</div>
  </div>
 </section>
 
