@@ -242,9 +242,13 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
 /* Układ TV: trzy równe kafelki u góry i niski, uporządkowany pasek radia na dole. */
 @media (min-width:901px){
  #app{
-  grid-template-rows:auto minmax(0,1.55fr) minmax(0,.55fr);
-  gap:.65vh;
-  padding:calc(.35vh + 8px) 1.5vw .5vh;
+  height:100vh;
+  height:100dvh;
+  min-height:0;
+  overflow:hidden;
+  grid-template-rows:auto minmax(0,1.3fr) minmax(0,.7fr);
+  gap:.45vh;
+  padding:6px 1.5vw 12px;
  }
  .main{grid-template-columns:1fr 1.08fr 1fr;gap:1vw}
  .bottom{grid-template-columns:1fr;gap:0;min-height:0}
@@ -272,7 +276,7 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
  /* Mniejsze karty z większym oddechem dookoła i między sobą. */
  .main{gap:1.8vw}
  .main>.card{width:90%;height:88%;justify-self:center;align-self:center}
- .bottom .c-radio{width:92%;height:96%;justify-self:center;align-self:center}
+ .bottom .c-radio{width:96%;height:100%;min-height:0;justify-self:center;align-self:stretch}
 }
 
 </style>
