@@ -201,6 +201,16 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
 
 
 
+.fullscreen-btn{
+ position:fixed;right:12px;top:52px;z-index:20;
+ border:1px solid rgba(255,255,255,.55);border-radius:14px;
+ width:auto;height:auto;padding:10px 14px;
+ background:rgba(12,23,42,.88);color:#fff;
+ font:700 16px Arial,sans-serif;cursor:pointer;
+ box-shadow:0 3px 14px #0008;
+}
+.fullscreen-btn:focus{outline:3px solid #ffda8b;outline-offset:3px}
+:fullscreen .fullscreen-btn{display:none}
 .status{
  position:fixed;right:12px;top:10px;background:var(--glass);
  border:1px solid var(--line);border-radius:30px;
@@ -341,6 +351,7 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
 </section>
 </div>
 
+<button id="fullscreenBtn" class="fullscreen-btn" type="button" aria-label="Włącz pełny ekran">⛶ Pełny ekran</button>
 <div class="status" id="weatherStatus">Pogoda: łączenie…</div>
 
 <script>
@@ -721,6 +732,35 @@ audio.addEventListener('error',()=>{
  snow();
 })();
 
+/* Pełny ekran: uruchamiany po świadomym naciśnięciu przycisku na pilocie. */
+(function(){
+ const btn=$('fullscreenBtn');
+ if(!btn)return;
+ function isFullscreen(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
+ function refresh(){btn.textContent=isFullscreen()?'⤢ Wyjdź z pełnego ekranu':'⛶ Pełny ekran';}
+ btn.addEventListener('click',async()=>{
+  try{
+   if(isFullscreen()){
+    if(document.exitFullscreen) await document.exitFullscreen();
+    else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
+   }else if(document.documentElement.requestFullscreen){
+    await document.documentElement.requestFullscreen();
+   }else if(document.documentElement.webkitRequestFullscreen){
+    document.documentElement.webkitRequestFullscreen();
+   }else{
+    btn.textContent='Pełny ekran niedostępny';
+    return;
+   }
+  }catch(e){
+   btn.textContent='Pełny ekran niedostępny';
+  }
+  refresh();
+ });
+ document.addEventListener('fullscreenchange',refresh);
+ document.addEventListener('webkitfullscreenchange',refresh);
+ refresh();
+})();
+ 
 updateClock();
 updateCountdown();
 renderTrash();
