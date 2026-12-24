@@ -242,7 +242,7 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
 /* Układ TV: trzy równe kafelki u góry i niski, uporządkowany pasek radia na dole. */
 @media (min-width:901px){
  #app{
-  grid-template-rows:auto minmax(0,1.55fr) minmax(0,.48fr);
+  grid-template-rows:auto minmax(0,1.75fr) minmax(0,.30fr);
   gap:.65vh;
   padding:calc(.35vh + 8px) 1.5vw .5vh;
  }
@@ -250,6 +250,8 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
  .bottom{grid-template-columns:1fr;gap:0;min-height:0}
  .bottom .c-radio{
   display:grid;
+  min-height:0;
+  padding:6px 1.2vw;
   grid-template-columns:minmax(210px,.9fr) minmax(180px,.8fr) minmax(300px,1.5fr);
   grid-template-rows:auto 1fr;
   align-items:center;
