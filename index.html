@@ -273,6 +273,9 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
  .main{gap:1.8vw}
  .main>.card{width:90%;height:88%;justify-self:center;align-self:center}
  .bottom .c-radio{width:92%;height:82%;justify-self:center;align-self:center}
+ /* Radio wyłączone na życzenie — górne kafelki wykorzystują całą wysokość. */
+ #app{grid-template-rows:auto minmax(0,1fr)}
+ .bottom{display:none!important}
 }
 
 </style>
