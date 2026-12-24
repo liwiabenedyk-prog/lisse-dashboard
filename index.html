@@ -629,12 +629,15 @@ const photos=[
 ];
 let photoIndex=0;
 let photoChanging=false;
-$('familyPhoto').addEventListener('load',e=>e.currentTarget.parentElement.style.setProperty('--photo-bg','url("'+e.currentTarget.src+'")'));
+const familyPhoto=$('familyPhoto');
+if(familyPhoto){
+ familyPhoto.addEventListener('load',e=>e.currentTarget.parentElement.style.setProperty('--photo-bg','url("'+e.currentTarget.src+'")'));
+}
 
 async function rotatePhoto(){
- if(photoChanging)return;
+ if(!familyPhoto||photoChanging)return;
  photoChanging=true;
- const img=$('familyPhoto');
+ const img=familyPhoto;
  for(let attempt=0;attempt<photos.length;attempt++){
   const next=(photoIndex+1+attempt)%photos.length;
   const candidate=new Image();
