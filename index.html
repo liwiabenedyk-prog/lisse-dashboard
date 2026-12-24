@@ -250,10 +250,10 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
   gap:.45vh;
   padding:6px 1.5vw 12px;
  }
- .main{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.8vw;align-items:stretch}
+ .main{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:2vw;align-items:stretch}
  .weather-radio-group{display:grid;grid-template-rows:minmax(0,1.45fr) minmax(0,1fr);gap:1vw;min-width:0;min-height:0}
  .weather-radio-group>.card{width:100%;height:100%;min-width:0;min-height:0;justify-self:stretch;align-self:stretch}
- .main>.c-news,.main>.photo{width:90%;height:88%;justify-self:center;align-self:center;min-width:0;min-height:0}
+ .main>.photo{width:94%;height:92%;justify-self:center;align-self:center;min-width:0;min-height:0}
  .weather-radio-group>.c-radio{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:12px;gap:4px}
  .weather-radio-group>.c-radio .label{font-size:clamp(14px,1vw,20px);margin:0}
  .weather-radio-group>.c-radio .sub{font-size:clamp(11px,.8vw,15px);margin:4px 0!important}
@@ -362,14 +362,6 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
   </div>
  </div>
 
- </div>
-
- <div class="card c-news">
-  <div class="label">🇵🇱 Wiadomości z Polski</div>
-  <div class="newslist" id="news">
-   <div class="newsitem">Pobieranie wiadomości…</div>
-  </div>
-  <div class="newssource" id="newsstatus">WP.pl · Polsat News</div>
  </div>
 
  <div class="card photo">
