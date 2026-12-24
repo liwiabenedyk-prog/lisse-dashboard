@@ -242,7 +242,7 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
 /* Układ TV: trzy równe kafelki u góry i niski, uporządkowany pasek radia na dole. */
 @media (min-width:901px){
  #app{
-  grid-template-rows:auto minmax(0,1.75fr) minmax(0,.30fr);
+  grid-template-rows:auto minmax(0,1.55fr) minmax(0,.55fr);
   gap:.65vh;
   padding:calc(.35vh + 8px) 1.5vw .5vh;
  }
@@ -272,10 +272,7 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
  /* Mniejsze karty z większym oddechem dookoła i między sobą. */
  .main{gap:1.8vw}
  .main>.card{width:90%;height:88%;justify-self:center;align-self:center}
- .bottom .c-radio{width:92%;height:82%;justify-self:center;align-self:center}
- /* Radio wyłączone na życzenie — górne kafelki wykorzystują całą wysokość. */
- #app{grid-template-rows:auto minmax(0,1fr)}
- .bottom{display:none!important}
+ .bottom .c-radio{width:92%;height:96%;justify-self:center;align-self:center}
 }
 
 </style>
