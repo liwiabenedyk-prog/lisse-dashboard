@@ -238,6 +238,37 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
 /* Kolorowe świąteczne tło — bez niebieskiego nadpisania */
 #lights{display:none !important}
 
+
+/* Układ TV: trzy równe kafelki u góry i niski, uporządkowany pasek radia na dole. */
+@media (min-width:901px){
+ #app{
+  grid-template-rows:auto minmax(0,1.55fr) minmax(0,.48fr);
+  gap:.65vh;
+  padding:calc(.35vh + 8px) 1.5vw .5vh;
+ }
+ .main{grid-template-columns:1fr 1.08fr 1fr;gap:1vw}
+ .bottom{grid-template-columns:1fr;gap:0;min-height:0}
+ .bottom .c-radio{
+  display:grid;
+  grid-template-columns:minmax(210px,.9fr) minmax(180px,.8fr) minmax(300px,1.5fr);
+  grid-template-rows:auto 1fr;
+  align-items:center;
+  column-gap:2vw;
+  row-gap:0;
+  padding:10px 1.4vw;
+  min-height:0;
+ }
+ .bottom .c-radio>.label{grid-column:1;grid-row:1;margin:0;font-size:clamp(16px,1.1vw,22px)}
+ .bottom .c-radio>.sub{grid-column:2;grid-row:1;margin:0}
+ .bottom .c-radio>.radio{grid-column:2;grid-row:2;margin:0;gap:12px}
+ .bottom .c-radio>.stationpick{grid-column:3;grid-row:1 / span 2;margin:0;align-items:center;gap:10px}
+ .bottom .c-radio button{width:44px;height:44px}
+ .bottom .c-radio button.station{width:auto;height:auto;padding:9px 14px}
+ .bottom .c-radio .yt-heading,
+ .bottom .c-radio .yt-player{display:none!important}
+ .bottom .c-radio.youtube-mode .radio{display:flex}
+}
+
 </style>
 </head>
 <body>
