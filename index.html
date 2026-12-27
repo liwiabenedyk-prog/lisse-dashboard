@@ -285,13 +285,14 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
 }
 
 
-/* Przywrócone kafelki autobusów i wywozu śmieci na ekranie TV. */
+/* Przywrócone i dopasowane kafelki autobusów oraz wywozu śmieci na ekranie TV. */
 @media (min-width:901px){
- #app{grid-template-rows:auto minmax(0,1fr) minmax(0,.38fr)!important;gap:.7vh}
+ #app{grid-template-rows:auto minmax(0,.82fr) minmax(0,.58fr)!important;gap:.7vh}
+ .main{min-height:0}
  .bottom{display:grid!important;grid-template-columns:1fr 1fr!important;gap:1vw!important;min-height:0}
  .bottom .c-bus,.bottom .c-trash{display:flex!important;min-height:0;padding:10px 1vw}
  .bottom .c-bus>div[style*="width:100%"]{min-height:0!important;flex:1}
- .bottom .c-bus iframe{min-height:0!important;height:100%!important}
+ .bottom .c-bus iframe{width:100%!important;height:100%!important;min-height:0!important;transform:none!important}
  .bottom .c-bus .sub{margin-top:4px!important}
  .bottom .c-trash .big{margin-top:5px;font-size:clamp(18px,1.4vw,27px)}
  .bottom .c-trash .trash-list{gap:5px;margin-top:5px}
