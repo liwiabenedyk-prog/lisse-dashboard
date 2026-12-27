@@ -298,6 +298,29 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
  }
 }
 
+/* Zostaje tylko mniejszy kafelek wywozu śmieci; autobus usunięty z widoku. */
+.bottom .c-bus{display:none!important}
+.bottom{display:grid!important;grid-template-columns:1fr!important}
+.bottom .c-trash{display:flex!important}
+@media (min-width:901px){
+ #app{grid-template-rows:auto minmax(0,1fr) minmax(0,.20fr)!important;gap:.55vh}
+ .bottom{display:grid!important;grid-template-columns:1fr!important;justify-items:center;min-height:0}
+ .bottom .c-trash{
+  width:46%;height:100%;min-height:0;padding:6px 14px!important;
+  justify-self:center;align-self:stretch;gap:2px;
+ }
+ .bottom .c-trash .label{font-size:clamp(12px,.85vw,16px);margin:0}
+ .bottom .c-trash .big{font-size:clamp(13px,.95vw,18px)!important;margin:0}
+ .bottom .c-trash .trash-list{display:flex;flex-direction:row;justify-content:center;flex-wrap:wrap;gap:4px 12px;margin:0}
+ .bottom .c-trash .trash-row{font-size:clamp(10px,.72vw,14px)}
+ .bottom .c-trash .trash-bin{width:20px;height:22px;flex-basis:20px}
+ .bottom .c-trash .sub{font-size:clamp(9px,.62vw,12px);margin:0}
+}
+@media (max-width:900px){
+ .bottom .c-bus{display:none!important}
+ .bottom .c-trash{min-height:130px}
+}
+
 /* Przywrócone i dopasowane kafelki autobusów oraz wywozu śmieci na ekranie TV. */
 @media (min-width:901px){
  #app{grid-template-rows:auto minmax(0,.82fr) minmax(0,.58fr)!important;gap:.7vh}
