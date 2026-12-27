@@ -421,17 +421,15 @@ function fetchT(url,ms=8000){
 
 function updateCountdown(){
  const now=new Date();
- const target=new Date('2026-12-24T18:00:00+01:00');
+ const target=new Date('2027-01-23T00:00:00+01:00');
  const diff=target-now;
  const el=$('countdown');
  if(diff<=0){
-  el.textContent='🎄 Wesołych Świąt!';
+  el.textContent='✈️ DZIŚ WYLOT DO WALENCJI! 🇪🇸';
   return;
  }
- const totalHours=Math.floor(diff/3600000);
- const days=Math.floor(totalHours/24);
- const hours=totalHours%24;
- el.textContent='🎄 Do Wigilii: '+days+' dni i '+hours+' godz.';
+ const days=Math.ceil(diff/86400000);
+ el.textContent='✈️ Do Walencji: '+days+' dni 🇪🇸';
 }
 
 function updateClock(){
