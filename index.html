@@ -229,168 +229,81 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
 #lights{display:none !important}
 
 
-/* Układ TV: trzy równe kafelki u góry i niski, uporządkowany pasek radia na dole. */
+/* Czysty układ TV — bez nakładających się starych reguł. */
+#snow{display:none!important}
+#lights{display:none!important}
+body{
+ background:
+  linear-gradient(180deg,rgba(4,10,18,.28),rgba(4,10,18,.48)),
+  url("zdjecia/att.HrhaJgR6VUGQ7jkZcFndmwyMLo-nY8ZqhneWwOvg0E4.jpeg") center 42% / cover no-repeat fixed!important;
+}
 @media (min-width:901px){
  #app{
-  height:100vh;
-  height:100dvh;
-  min-height:0;
-  overflow:hidden;
-  grid-template-rows:auto minmax(0,1fr);
-  gap:.45vh;
-  padding:6px 1.5vw 12px;
+  height:100vh;height:100dvh;min-height:0;overflow:hidden;
+  display:grid;grid-template-rows:auto minmax(0,1fr) 118px!important;
+  gap:12px!important;padding:12px 2vw 14px!important;
  }
- .main{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:2vw;align-items:stretch}
- .weather-radio-group{display:grid;grid-template-rows:minmax(0,1.45fr) minmax(0,1fr);gap:1vw;width:70%;height:70%;min-width:0;min-height:0;justify-self:center;align-self:center}
- .weather-radio-group>.card{width:100%;height:100%;min-width:0;min-height:0;justify-self:stretch;align-self:stretch}
- .main>.photo{width:60%;height:60%;justify-self:center;align-self:center;min-width:0;min-height:0}
- .weather-radio-group>.c-radio{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:12px;gap:4px}
- .weather-radio-group>.c-radio .label{font-size:clamp(14px,1vw,20px);margin:0}
- .weather-radio-group>.c-radio .sub{font-size:clamp(11px,.8vw,15px);margin:4px 0!important}
- .weather-radio-group>.c-radio .radio{margin:2px 0!important;gap:10px}
- .weather-radio-group>.c-radio .radio strong{font-size:clamp(16px,1.2vw,23px)}
- .weather-radio-group>.c-radio .stationpick{margin:5px 0 0;gap:5px}
- .weather-radio-group>.c-radio button{width:38px;height:38px;font-size:18px}
- .weather-radio-group>.c-radio button.station{width:auto;height:auto;padding:6px 8px;font-size:clamp(9px,.68vw,13px)}
- .weather-radio-group>.c-radio .yt-heading{display:none}
- .weather-radio-group>.c-radio .yt-player{display:none!important}
- .weather-radio-group>.c-radio.youtube-mode .radio{display:flex}
- .bottom{display:none!important}
- .bottom{grid-template-columns:1fr;gap:0;min-height:0}
- .bottom .c-radio{
-  display:grid;
-  min-height:0;
-  padding:6px 1.2vw;
-  grid-template-columns:minmax(210px,.9fr) minmax(180px,.8fr) minmax(300px,1.5fr);
-  grid-template-rows:auto 1fr;
-  align-items:center;
-  column-gap:2vw;
-  row-gap:0;
-  padding:10px 1.4vw;
-  min-height:0;
- }
- .bottom .c-radio>.label{grid-column:1;grid-row:1;margin:0;font-size:clamp(16px,1.1vw,22px)}
- .bottom .c-radio>.sub{grid-column:2;grid-row:1;margin:0}
- .bottom .c-radio>.radio{grid-column:2;grid-row:2;margin:0;gap:12px}
- .bottom .c-radio>.stationpick{grid-column:3;grid-row:1 / span 2;margin:0;align-items:center;gap:10px}
- .bottom .c-radio button{width:44px;height:44px}
- .bottom .c-radio button.station{width:auto;height:auto;padding:9px 14px}
- .bottom .c-radio .yt-heading,
- .bottom .c-radio .yt-player{display:none!important}
- .bottom .c-radio.youtube-mode .radio{display:flex}
- /* Mniejsze karty z większym oddechem dookoła i między sobą. */
- .main{gap:1.8vw;align-items:stretch}
- .main>.c-news{width:90%;height:88%;justify-self:center;align-self:center}
- .main>.photo{width:70%;height:70%;justify-self:start;align-self:center;min-width:0;min-height:0}
-}
-
-
-/* Korekta wysokości grupy pogody i radia — cały kafelek radia ma być widoczny. */
-@media (min-width:901px){
- .weather-radio-group{
-  height:94%!important;
-  grid-template-rows:minmax(0,1.2fr) minmax(0,1fr)!important;
-  gap:.7vw!important;
- }
- .weather-radio-group>.c-radio{
-  padding:10px 12px!important;
-  overflow:visible;
- }
-}
-
-/* Zostaje tylko mniejszy kafelek wywozu śmieci; autobus usunięty z widoku. */
-.bottom .c-bus{display:none!important}
-.bottom{display:grid!important;grid-template-columns:1fr!important}
-.bottom .c-trash{display:flex!important}
-@media (min-width:901px){
- #app{grid-template-rows:auto minmax(0,1fr) minmax(0,.20fr)!important;gap:.55vh}
- .bottom{display:grid!important;grid-template-columns:1fr!important;justify-items:center;min-height:0}
- .bottom .c-trash{
-  width:46%;height:100%;min-height:0;padding:6px 14px!important;
-  justify-self:center;align-self:stretch;gap:2px;
- }
- .bottom .c-trash .label{font-size:clamp(12px,.85vw,16px);margin:0}
- .bottom .c-trash .big{font-size:clamp(13px,.95vw,18px)!important;margin:0}
- .bottom .c-trash .trash-list{display:flex;flex-direction:row;justify-content:center;flex-wrap:wrap;gap:4px 12px;margin:0}
- .bottom .c-trash .trash-row{font-size:clamp(10px,.72vw,14px)}
- .bottom .c-trash .trash-bin{width:20px;height:22px;flex-basis:20px}
- .bottom .c-trash .sub{font-size:clamp(9px,.62vw,12px);margin:0}
-}
-@media (max-width:900px){
- .bottom .c-bus{display:none!important}
- .bottom .c-trash{min-height:130px}
-}
-
-/* Przywrócone i dopasowane kafelki autobusów oraz wywozu śmieci na ekranie TV. */
-@media (min-width:901px){
- #app{grid-template-rows:auto minmax(0,.82fr) minmax(0,.58fr)!important;gap:.7vh}
- .main{min-height:0}
- .bottom{display:grid!important;grid-template-columns:1fr 1fr!important;gap:1vw!important;min-height:0}
- .bottom .c-bus,.bottom .c-trash{display:flex!important;min-height:0;padding:10px 1vw}
- .bottom .c-bus>div[style*="width:100%"]{min-height:0!important;flex:1}
- .bottom .c-bus iframe{width:100%!important;height:100%!important;min-height:0!important;transform:none!important}
- .bottom .c-bus .sub{margin-top:4px!important}
- .bottom .c-trash .big{margin-top:5px;font-size:clamp(18px,1.4vw,27px)}
- .bottom .c-trash .trash-list{gap:5px;margin-top:5px}
- .bottom .c-trash .trash-row{font-size:clamp(13px,.95vw,18px)}
-}
-
-
-/* FINALNY UKŁAD TV — priorytet: duże i czytelne kafelki z kanapy. */
-@media (min-width:901px){
- #app{
-  grid-template-rows:auto minmax(0,1fr) minmax(112px,.20fr)!important;
-  gap:.65vh!important;
-  padding:8px 1.5vw 10px!important;
- }
+ header{min-height:78px}
+ .clock{font-size:clamp(54px,5vw,86px)!important}
+ .date{font-size:clamp(17px,1.3vw,23px)!important}
+ .countdown{font-size:clamp(24px,1.9vw,34px)!important}
+ .place{font-size:clamp(22px,1.6vw,30px)!important}
+ .sun{font-size:clamp(14px,1vw,18px)!important}
  .main{
-  grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)!important;
-  gap:1.2vw!important;
-  min-height:0!important;
-  align-items:stretch!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  min-height:0!important;gap:0!important;
  }
  .weather-radio-group{
-  width:96%!important;height:96%!important;
-  grid-template-rows:minmax(0,1.08fr) minmax(0,1fr)!important;
-  gap:.8vw!important;
-  justify-self:center!important;align-self:center!important;
+  display:grid!important;width:min(760px,68vw)!important;height:100%!important;
+  margin:0 auto!important;justify-self:center!important;align-self:stretch!important;
+  grid-template-rows:minmax(0,1.15fr) minmax(0,.85fr)!important;
+  gap:12px!important;min-height:0!important;
  }
  .weather-radio-group>.card{
-  width:100%!important;height:100%!important;
-  padding:18px!important;min-height:0!important;
+  width:100%!important;height:100%!important;min-height:0!important;
+  padding:18px 22px!important;border-radius:20px!important;
  }
- .weather-radio-group>.c-weather .label{font-size:clamp(20px,1.45vw,28px)!important}
- .weather-radio-group>.c-weather .temp{font-size:clamp(72px,5.4vw,100px)!important}
- .weather-radio-group>.c-weather .desc{font-size:clamp(19px,1.35vw,25px)!important}
- .weather-radio-group>.c-weather .chip{font-size:clamp(15px,1vw,19px)!important}
- .weather-radio-group>.c-weather .chip b{font-size:clamp(22px,1.55vw,29px)!important}
- .weather-radio-group>.c-radio{padding:16px 18px!important;gap:7px!important}
- .weather-radio-group>.c-radio .label{font-size:clamp(18px,1.25vw,24px)!important}
- .weather-radio-group>.c-radio .sub{font-size:clamp(14px,.95vw,18px)!important}
- .weather-radio-group>.c-radio .radio strong{font-size:clamp(20px,1.5vw,28px)!important}
- .weather-radio-group>.c-radio button{width:46px!important;height:46px!important;font-size:21px!important}
- .weather-radio-group>.c-radio button.station{width:auto!important;height:auto!important;padding:8px 12px!important;font-size:clamp(12px,.85vw,16px)!important}
- .main>.photo{
-  width:94%!important;height:94%!important;
-  justify-self:center!important;align-self:center!important;
+ .c-weather .label,.c-radio .label{
+  font-size:clamp(19px,1.35vw,25px)!important;line-height:1.2!important;
  }
+ .c-weather .wtop{gap:20px!important;margin:12px 0!important}
+ .c-weather .wxicon{font-size:clamp(70px,5vw,92px)!important}
+ .c-weather .temp{font-size:clamp(64px,5vw,90px)!important}
+ .c-weather .desc{font-size:clamp(17px,1.2vw,22px)!important}
+ .c-weather .chip{font-size:clamp(13px,.9vw,17px)!important}
+ .c-weather .chip b{font-size:clamp(17px,1.2vw,22px)!important}
+ .c-weather .hours,.c-weather .days{font-size:clamp(12px,.85vw,16px)!important}
+ .c-radio{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;gap:8px!important}
+ .c-radio .sub{font-size:clamp(14px,1vw,18px)!important;margin:0!important}
+ .c-radio .radio{margin:0!important;gap:12px!important}
+ .c-radio .radio strong{font-size:clamp(19px,1.4vw,25px)!important}
+ .c-radio button{width:44px!important;height:44px!important;font-size:20px!important}
+ .c-radio .stationpick{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin:2px 0 0!important}
+ .c-radio button.station{width:auto!important;height:auto!important;padding:8px 13px!important;font-size:clamp(12px,.85vw,16px)!important}
  .bottom{
   display:grid!important;grid-template-columns:1fr!important;
-  justify-items:center!important;min-height:0!important;gap:0!important;
+  justify-items:center!important;align-items:stretch!important;
+  min-height:0!important;gap:0!important;
  }
  .bottom .c-bus{display:none!important}
  .bottom .c-trash{
-  display:flex!important;width:min(62%,760px)!important;height:100%!important;
-  min-height:0!important;padding:8px 18px!important;gap:3px!important;
+  display:flex!important;width:min(760px,68vw)!important;height:100%!important;
+  min-height:0!important;padding:10px 18px!important;
+  justify-content:center!important;align-items:center!important;
+  flex-direction:row!important;flex-wrap:wrap!important;gap:8px 18px!important;
+  border-radius:18px!important;
  }
  .bottom .c-trash .label{font-size:clamp(15px,1vw,19px)!important;margin:0!important}
- .bottom .c-trash .big{font-size:clamp(16px,1.1vw,21px)!important;margin:0!important}
- .bottom .c-trash .trash-list{display:flex!important;flex-direction:row!important;justify-content:center!important;flex-wrap:wrap!important;gap:4px 18px!important;margin:0!important}
- .bottom .c-trash .trash-row{font-size:clamp(13px,.9vw,17px)!important}
- .bottom .c-trash .trash-bin{width:24px!important;height:26px!important;flex-basis:24px!important}
+ .bottom .c-trash .big{font-size:clamp(15px,1vw,19px)!important;margin:0!important}
+ .bottom .c-trash #trash{font-size:clamp(13px,.9vw,17px)!important}
  .bottom .c-trash .sub{font-size:clamp(11px,.75vw,14px)!important;margin:0!important}
 }
-
+@media (max-width:900px){
+ #snow{display:none!important}
+ body{background-position:center center!important;background-attachment:scroll!important}
+ .bottom .c-bus{display:none!important}
+ .bottom .c-trash{display:flex!important}
+}
 </style>
 </head>
 <body>
