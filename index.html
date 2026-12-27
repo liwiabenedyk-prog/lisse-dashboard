@@ -335,6 +335,62 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
  .bottom .c-trash .trash-row{font-size:clamp(13px,.95vw,18px)}
 }
 
+
+/* FINALNY UKŁAD TV — priorytet: duże i czytelne kafelki z kanapy. */
+@media (min-width:901px){
+ #app{
+  grid-template-rows:auto minmax(0,1fr) minmax(112px,.20fr)!important;
+  gap:.65vh!important;
+  padding:8px 1.5vw 10px!important;
+ }
+ .main{
+  grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)!important;
+  gap:1.2vw!important;
+  min-height:0!important;
+  align-items:stretch!important;
+ }
+ .weather-radio-group{
+  width:96%!important;height:96%!important;
+  grid-template-rows:minmax(0,1.08fr) minmax(0,1fr)!important;
+  gap:.8vw!important;
+  justify-self:center!important;align-self:center!important;
+ }
+ .weather-radio-group>.card{
+  width:100%!important;height:100%!important;
+  padding:18px!important;min-height:0!important;
+ }
+ .weather-radio-group>.c-weather .label{font-size:clamp(20px,1.45vw,28px)!important}
+ .weather-radio-group>.c-weather .temp{font-size:clamp(72px,5.4vw,100px)!important}
+ .weather-radio-group>.c-weather .desc{font-size:clamp(19px,1.35vw,25px)!important}
+ .weather-radio-group>.c-weather .chip{font-size:clamp(15px,1vw,19px)!important}
+ .weather-radio-group>.c-weather .chip b{font-size:clamp(22px,1.55vw,29px)!important}
+ .weather-radio-group>.c-radio{padding:16px 18px!important;gap:7px!important}
+ .weather-radio-group>.c-radio .label{font-size:clamp(18px,1.25vw,24px)!important}
+ .weather-radio-group>.c-radio .sub{font-size:clamp(14px,.95vw,18px)!important}
+ .weather-radio-group>.c-radio .radio strong{font-size:clamp(20px,1.5vw,28px)!important}
+ .weather-radio-group>.c-radio button{width:46px!important;height:46px!important;font-size:21px!important}
+ .weather-radio-group>.c-radio button.station{width:auto!important;height:auto!important;padding:8px 12px!important;font-size:clamp(12px,.85vw,16px)!important}
+ .main>.photo{
+  width:94%!important;height:94%!important;
+  justify-self:center!important;align-self:center!important;
+ }
+ .bottom{
+  display:grid!important;grid-template-columns:1fr!important;
+  justify-items:center!important;min-height:0!important;gap:0!important;
+ }
+ .bottom .c-bus{display:none!important}
+ .bottom .c-trash{
+  display:flex!important;width:min(62%,760px)!important;height:100%!important;
+  min-height:0!important;padding:8px 18px!important;gap:3px!important;
+ }
+ .bottom .c-trash .label{font-size:clamp(15px,1vw,19px)!important;margin:0!important}
+ .bottom .c-trash .big{font-size:clamp(16px,1.1vw,21px)!important;margin:0!important}
+ .bottom .c-trash .trash-list{display:flex!important;flex-direction:row!important;justify-content:center!important;flex-wrap:wrap!important;gap:4px 18px!important;margin:0!important}
+ .bottom .c-trash .trash-row{font-size:clamp(13px,.9vw,17px)!important}
+ .bottom .c-trash .trash-bin{width:24px!important;height:26px!important;flex-basis:24px!important}
+ .bottom .c-trash .sub{font-size:clamp(11px,.75vw,14px)!important;margin:0!important}
+}
+
 </style>
 </head>
 <body>
