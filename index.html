@@ -229,13 +229,13 @@ button{border:0;border-radius:50%;width:52px;height:52px;background:white;color:
 #lights{display:none !important}
 
 
-/* Układ TV — szerokie kafelki i całe rodzinne zdjęcie w tle. */
+/* Układ TV — kafelki po bokach, rodzina widoczna pośrodku. */
 #snow{display:none!important}
 #lights{display:none!important}
 body{
  background-color:#101820!important;
  background-image:
-  linear-gradient(180deg,rgba(4,10,18,.24),rgba(4,10,18,.42)),
+  linear-gradient(180deg,rgba(4,10,18,.18),rgba(4,10,18,.30)),
   url("zdjecia/att.HrhaJgR6VUGQ7jkZcFndmwyMLo-nY8ZqhneWwOvg0E4.jpeg")!important;
  background-position:center center!important;
  background-size:100% 100%!important;
@@ -245,8 +245,8 @@ body{
 @media (min-width:901px){
  #app{
   height:100vh;height:100dvh;min-height:0;overflow:hidden;
-  display:grid;grid-template-rows:auto minmax(0,1fr) 112px!important;
-  gap:12px!important;padding:12px 2vw 14px!important;
+  display:grid;grid-template-rows:auto minmax(0,1fr)!important;
+  gap:10px!important;padding:12px 2vw 14px!important;
  }
  header{min-height:76px}
  .clock{font-size:clamp(54px,5vw,86px)!important}
@@ -254,43 +254,52 @@ body{
  .countdown{font-size:clamp(24px,1.9vw,34px)!important}
  .place{font-size:clamp(22px,1.6vw,30px)!important}
  .sun{font-size:clamp(14px,1vw,18px)!important}
- .main{display:grid!important;grid-template-columns:minmax(0,1fr)!important;min-height:0!important;gap:0!important}
+ .main{
+  display:grid!important;grid-template-columns:minmax(310px,25vw) minmax(0,1fr)!important;
+  min-height:0!important;gap:0!important;align-items:center!important;
+ }
  .weather-radio-group{
-  display:grid!important;width:min(1500px,92vw)!important;height:100%!important;
-  margin:0 auto!important;justify-self:center!important;align-self:stretch!important;
-  grid-template-rows:minmax(0,1.15fr) minmax(0,.85fr)!important;
+  display:grid!important;width:100%!important;height:min(76%,680px)!important;
+  margin:0!important;justify-self:start!important;align-self:center!important;
+  grid-template-rows:minmax(0,1.05fr) minmax(0,.95fr)!important;
   gap:12px!important;min-height:0!important;
  }
  .weather-radio-group>.card{
   width:100%!important;height:100%!important;min-height:0!important;
-  padding:18px 24px!important;border-radius:20px!important;
+  padding:16px!important;border-radius:18px!important;
+  background:rgba(7,25,30,.88)!important;backdrop-filter:blur(8px)!important;
  }
- .c-weather .label,.c-radio .label{font-size:clamp(19px,1.35vw,25px)!important;line-height:1.2!important}
- .c-weather .wtop{gap:20px!important;margin:12px 0!important}
- .c-weather .wxicon{font-size:clamp(70px,5vw,92px)!important}
- .c-weather .temp{font-size:clamp(64px,5vw,90px)!important}
- .c-weather .desc{font-size:clamp(17px,1.2vw,22px)!important}
- .c-weather .chip{font-size:clamp(13px,.9vw,17px)!important}
- .c-weather .chip b{font-size:clamp(17px,1.2vw,22px)!important}
- .c-weather .hours,.c-weather .days{font-size:clamp(12px,.85vw,16px)!important}
- .c-radio{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;gap:8px!important}
- .c-radio .sub{font-size:clamp(14px,1vw,18px)!important;margin:0!important}
- .c-radio .radio{margin:0!important;gap:12px!important}
- .c-radio .radio strong{font-size:clamp(19px,1.4vw,25px)!important}
- .c-radio button{width:44px!important;height:44px!important;font-size:20px!important}
- .c-radio .stationpick{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin:2px 0 0!important}
- .c-radio button.station{width:auto!important;height:auto!important;padding:8px 13px!important;font-size:clamp(12px,.85vw,16px)!important}
- .bottom{display:grid!important;grid-template-columns:1fr!important;justify-items:center!important;align-items:stretch!important;min-height:0!important;gap:0!important}
+ .c-weather .label,.c-radio .label{font-size:clamp(17px,1.15vw,22px)!important;line-height:1.2!important}
+ .c-weather .wtop{gap:14px!important;margin:10px 0!important}
+ .c-weather .wxicon{font-size:clamp(58px,4vw,78px)!important}
+ .c-weather .temp{font-size:clamp(54px,4vw,76px)!important}
+ .c-weather .desc{font-size:clamp(15px,1vw,19px)!important}
+ .c-weather .chip{font-size:clamp(12px,.78vw,15px)!important}
+ .c-weather .chip b{font-size:clamp(15px,1vw,19px)!important}
+ .c-weather .hours,.c-weather .days{font-size:clamp(11px,.72vw,14px)!important}
+ .c-radio{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;gap:7px!important}
+ .c-radio .sub{font-size:clamp(13px,.85vw,16px)!important;margin:0!important}
+ .c-radio .radio{margin:0!important;gap:10px!important}
+ .c-radio .radio strong{font-size:clamp(17px,1.15vw,22px)!important}
+ .c-radio button{width:40px!important;height:40px!important;font-size:18px!important}
+ .c-radio .stationpick{display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin:2px 0 0!important}
+ .c-radio button.station{width:auto!important;height:auto!important;padding:7px 10px!important;font-size:clamp(11px,.72vw,14px)!important}
+ .bottom{
+  display:block!important;position:fixed!important;right:2vw!important;top:38%!important;
+  width:min(25vw,370px)!important;height:auto!important;min-height:0!important;
+  z-index:3!important;
+ }
  .bottom .c-bus{display:none!important}
  .bottom .c-trash{
-  display:flex!important;width:min(1500px,92vw)!important;height:100%!important;
-  min-height:0!important;padding:10px 20px!important;justify-content:center!important;
-  align-items:center!important;flex-direction:row!important;flex-wrap:wrap!important;gap:8px 18px!important;
-  border-radius:18px!important;
+  display:flex!important;width:100%!important;height:auto!important;min-height:0!important;
+  padding:14px 16px!important;gap:7px!important;align-items:flex-start!important;
+  flex-direction:column!important;border-radius:18px!important;
+  background:rgba(7,25,30,.90)!important;backdrop-filter:blur(8px)!important;
  }
- .bottom .c-trash .label,.bottom .c-trash .big{font-size:clamp(15px,1vw,19px)!important;margin:0!important}
- .bottom .c-trash #trash{font-size:clamp(13px,.9vw,17px)!important}
- .bottom .c-trash .sub{font-size:clamp(11px,.75vw,14px)!important;margin:0!important}
+ .bottom .c-trash .label{font-size:clamp(15px,1vw,19px)!important;margin:0!important}
+ .bottom .c-trash .big{font-size:clamp(14px,.9vw,17px)!important;margin:0!important}
+ .bottom .c-trash #trash{font-size:clamp(13px,.85vw,16px)!important;line-height:1.45!important}
+ .bottom .c-trash .sub{font-size:clamp(11px,.72vw,14px)!important;margin:0!important}
 }
 @media (max-width:900px){
  #snow{display:none!important}
