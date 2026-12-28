@@ -827,6 +827,36 @@ audio.addEventListener('error',()=>{
  refresh();
 })();
  
+
+/* ---- Utrzymanie ekranu aktywnego: Screen Wake Lock (jeśli obsługiwany przez TV) ---- */
+(function(){
+ let wakeLock = null;
+ let requesting = false;
+
+ async function requestScreenWakeLock(){
+  if (!('wakeLock' in navigator) || document.visibilityState !== 'visible' || requesting || (wakeLock && !wakeLock.released)) return;
+  requesting = true;
+  try {
+   wakeLock = await navigator.wakeLock.request('screen');
+   wakeLock.addEventListener('release', () => {
+    wakeLock = null;
+   });
+  } catch (err) {
+   /* Brak obsługi lub odmowa przez przeglądarkę TV — dashboard działa normalnie. */
+   wakeLock = null;
+  } finally {
+   requesting = false;
+  }
+ }
+
+ document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') requestScreenWakeLock();
+ });
+ window.addEventListener('pageshow', requestScreenWakeLock);
+ document.addEventListener('click', requestScreenWakeLock);
+ requestScreenWakeLock();
+})();
+
 updateClock();
 updateCountdown();
 renderTrash();
