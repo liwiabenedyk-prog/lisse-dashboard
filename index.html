@@ -341,7 +341,7 @@ body{
     </svg>
     <span id="babyCountdownText">Do powitania Dzidzi zostało: obliczanie…</span>
    </div>
-   <div class="baby-countdown" id="babyCountdown">👶 Do narodzin maluszka Dagmary: obliczanie… ❤️</div>
+
  </div>
  <div>
   <div class="place">🎄 Lisse, Holandia</div>
@@ -478,19 +478,6 @@ function updateCountdown(){
    ? 'Witamy na świecie, Dzidziu! ❤️'
    : 'Do powitania Dzidzi zostało: '+babyDays+' dni';
  }
-}
-
-function updateBabyCountdown(){
- const now=new Date();
- const target=new Date('2027-02-01T00:00:00+01:00');
- const diff=target-now;
- const el=$('babyCountdown');
- if(diff<=0){
-  el.textContent='👶 Maluszek Dagmary jest już z nami! ❤️';
-  return;
- }
- const days=Math.ceil(diff/86400000);
- el.textContent='👶 Do narodzin maluszka Dagmary: '+days+' dni ❤️';
 }
 
 function updateClock(){
