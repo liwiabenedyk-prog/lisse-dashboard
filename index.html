@@ -53,6 +53,7 @@ header{
 .place{font-size:clamp(calc(19px*var(--k)),calc(1.6vw*var(--k)),calc(28px*var(--k)));font-weight:bold;text-align:right}
 .sun{font-size:clamp(calc(12px*var(--k)),calc(.9vw*var(--k)),calc(17px*var(--k)));color:var(--muted);margin-top:7px;text-align:right}
 .countdown{font-size:clamp(22px,1.8vw,32px);font-weight:bold;color:#ffdf9a;margin-top:7px;text-shadow:0 2px 8px #000;}
+.baby-countdown{font-size:clamp(17px,1.35vw,25px);font-weight:bold;color:#ffd9e8;margin-top:5px;text-shadow:0 2px 8px #000;}
 .main{display:grid;grid-template-columns:1.3fr 1.05fr .9fr;gap:1.2vw;min-height:0}
 .card{
  --accent:#f4d58a;
@@ -322,6 +323,7 @@ body{
    </div>
    <div class="date" id="date">Ładowanie daty…</div>
    <div class="countdown" id="countdown">🎄 Do Wigilii: obliczanie…</div>
+   <div class="baby-countdown" id="babyCountdown">👶 Do narodzin maluszka Dagmary: obliczanie… ❤️</div>
  </div>
  <div>
   <div class="place">🎄 Lisse, Holandia</div>
@@ -449,6 +451,19 @@ function updateCountdown(){
  }
  const days=Math.ceil(diff/86400000);
  el.textContent='✈️ Do Walencji: '+days+' dni 🇪🇸';
+}
+
+function updateBabyCountdown(){
+ const now=new Date();
+ const target=new Date('2027-02-01T00:00:00+01:00');
+ const diff=target-now;
+ const el=$('babyCountdown');
+ if(diff<=0){
+  el.textContent='👶 Maluszek Dagmary jest już z nami! ❤️';
+  return;
+ }
+ const days=Math.ceil(diff/86400000);
+ el.textContent='👶 Do narodzin maluszka Dagmary: '+days+' dni ❤️';
 }
 
 function updateClock(){
@@ -864,6 +879,8 @@ loadWeather();
 loadNews();
 setInterval(updateClock,1000);
 setInterval(updateCountdown,60000);
+updateBabyCountdown();
+setInterval(updateBabyCountdown,60000);
 setInterval(renderTrash,3600000);
 setInterval(loadWeather,300000);
 setInterval(loadNews,300000);
