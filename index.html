@@ -53,6 +53,9 @@ header{
 .place{font-size:clamp(calc(19px*var(--k)),calc(1.6vw*var(--k)),calc(28px*var(--k)));font-weight:bold;text-align:right}
 .sun{font-size:clamp(calc(12px*var(--k)),calc(.9vw*var(--k)),calc(17px*var(--k)));color:var(--muted);margin-top:7px;text-align:right}
 .countdown{font-size:clamp(22px,1.8vw,32px);font-weight:bold;color:#ffdf9a;margin-top:7px;text-shadow:0 2px 8px #000;}
+.baby-countdown{display:flex;align-items:center;gap:10px;font-size:clamp(18px,1.35vw,25px);font-weight:bold;color:#ffe6ee;margin-top:7px;text-shadow:0 2px 8px #000;}
+.stork-icon{width:48px;height:48px;flex:0 0 48px;filter:drop-shadow(0 2px 4px #0008)}
+@media(max-width:900px){.baby-countdown{font-size:17px}.stork-icon{width:38px;height:38px;flex-basis:38px}}
 .baby-countdown{font-size:clamp(17px,1.35vw,25px);font-weight:bold;color:#ffd9e8;margin-top:5px;text-shadow:0 2px 8px #000;}
 .main{display:grid;grid-template-columns:1.3fr 1.05fr .9fr;gap:1.2vw;min-height:0}
 .card{
@@ -323,6 +326,21 @@ body{
    </div>
    <div class="date" id="date">Ładowanie daty…</div>
    <div class="countdown" id="countdown">🎄 Do Wigilii: obliczanie…</div>
+   <div class="baby-countdown" id="babyCountdown">
+    <svg class="stork-icon" viewBox="0 0 100 100" role="img" aria-label="Bocian niesie dziecko">
+     <path d="M18 45 Q24 22 48 27 Q63 30 61 47 Q59 61 42 62 Q25 62 18 45Z" fill="#fff" stroke="#26364a" stroke-width="3"/>
+     <path d="M53 34 Q66 18 72 8 Q77 2 82 7 Q84 12 77 17 L64 42" fill="#fff" stroke="#26364a" stroke-width="3" stroke-linecap="round"/>
+     <path d="M78 9 L98 13 L80 18Z" fill="#ef9b36" stroke="#a65c20" stroke-width="2"/>
+     <circle cx="79" cy="8" r="2.5" fill="#172334"/>
+     <path d="M27 58 L24 83 M46 59 L49 83 M24 83 L17 90 M49 83 L56 90" fill="none" stroke="#d94b43" stroke-width="3.5" stroke-linecap="round"/>
+     <path d="M22 44 Q4 35 10 24 Q22 27 31 39" fill="#fff" stroke="#26364a" stroke-width="3"/>
+     <path d="M49 49 Q66 42 76 52 Q83 62 71 69 Q57 75 43 63Z" fill="#f3a9bc" stroke="#26364a" stroke-width="2.5"/>
+     <path d="M54 52 Q64 46 73 55" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+     <circle cx="64" cy="57" r="5" fill="#f6d5bd"/>
+     <path d="M61 54 Q64 49 68 54" fill="none" stroke="#fff" stroke-width="2"/>
+    </svg>
+    <span id="babyCountdownText">Do powitania Dzidzi zostało: obliczanie…</span>
+   </div>
    <div class="baby-countdown" id="babyCountdown">👶 Do narodzin maluszka Dagmary: obliczanie… ❤️</div>
  </div>
  <div>
@@ -447,10 +465,19 @@ function updateCountdown(){
  const el=$('countdown');
  if(diff<=0){
   el.textContent='✈️ DZIŚ WYLOT DO WALENCJI! 🇪🇸';
-  return;
+ }else{
+  const days=Math.ceil(diff/86400000);
+  el.textContent='✈️ Do Walencji: '+days+' dni 🇪🇸';
  }
- const days=Math.ceil(diff/86400000);
- el.textContent='✈️ Do Walencji: '+days+' dni 🇪🇸';
+ const babyTarget=new Date('2027-02-01T00:00:00+01:00');
+ const babyDiff=babyTarget-now;
+ const babyDays=Math.max(0,Math.ceil(babyDiff/86400000));
+ const babyEl=$('babyCountdownText');
+ if(babyEl){
+  babyEl.textContent=babyDiff<=0
+   ? 'Witamy na świecie, Dzidziu! ❤️'
+   : 'Do powitania Dzidzi zostało: '+babyDays+' dni';
+ }
 }
 
 function updateBabyCountdown(){
