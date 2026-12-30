@@ -349,8 +349,9 @@ button.station.active,#youtubeButton.active{background:rgba(255,255,255,.88)!imp
 body.theme-day{--glass-card:rgba(24,43,59,.38);--glass-edge:rgba(255,255,255,.34)}
 body.theme-night{--glass-card:rgba(7,15,28,.58);--glass-edge:rgba(190,213,255,.24)}
 @media(min-width:901px){
- .weather-radio-group{height:min(58%,520px)!important;align-self:end!important;margin-bottom:1.5vh!important;gap:14px!important}
- .weather-radio-group>.card{padding:15px!important;border-radius:24px!important}
+ /* Przywrócony pełny układ pogody i radia — limit 58% ucinał oba kafelki. */
+ .weather-radio-group{height:min(82%,740px)!important;align-self:center!important;margin-bottom:0!important;gap:12px!important;grid-template-rows:minmax(0,1.08fr) minmax(0,.92fr)!important}
+ .weather-radio-group>.card{padding:13px!important;border-radius:20px!important;min-height:0!important}
  .bottom{top:auto!important;bottom:2.5vh!important;right:2vw!important;width:min(19vw,285px)!important}
  .bottom .c-trash{padding:15px 16px!important}
  .photo{border-radius:28px!important;overflow:hidden!important}
