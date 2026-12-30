@@ -305,6 +305,22 @@ body{
  .bottom .c-trash .big{font-size:clamp(14px,.9vw,17px)!important;margin:0!important}
  .bottom .c-trash #trash{font-size:clamp(13px,.85vw,16px)!important;line-height:1.45!important}
  .bottom .c-trash .sub{font-size:clamp(11px,.72vw,14px)!important;margin:0!important}
+ /* Poprawka: kafelki nie mogą ucinać zawartości na ekranie TV. */
+ .weather-radio-group{
+  height:min(82%,740px)!important;
+  grid-template-rows:minmax(0,1.08fr) minmax(0,.92fr)!important;
+ }
+ .c-weather{
+  gap:6px!important;
+  overflow:visible!important;
+ }
+ .c-weather .wtop{min-height:0!important;margin:5px 0!important}
+ .c-weather .chips{gap:5px!important;margin:0!important}
+ .c-weather .chip{padding:6px 3px!important}
+ .c-weather .hours{height:76px!important;min-height:76px!important;max-height:76px!important;gap:6px!important}
+ .c-weather .days{height:56px!important;min-height:56px!important;max-height:56px!important;gap:6px!important}
+ .c-radio{overflow:visible!important;padding:12px!important}
+ .c-radio .stationpick{row-gap:7px!important}
 }
 @media (max-width:900px){
  #snow{display:none!important}
