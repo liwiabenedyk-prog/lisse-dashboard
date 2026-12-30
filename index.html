@@ -400,7 +400,7 @@ body.theme-night{--glass-card:rgba(7,15,28,.58);--glass-edge:rgba(190,213,255,.2
 
  </div>
  <div>
-  <div class="place">🎄 Lisse, Holandia</div>
+  <div class="place">Lisse, Holandia</div>
   <div class="sun" id="sun">Wschód i zachód słońca: —</div>
  </div>
 </header>
@@ -548,7 +548,7 @@ function setDashboardTheme(sunrise,sunset){
 
 function updateClock(){
  const d=new Date();
- $('clock').textContent=d.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit',timeZone:TZ});
+ $('clock').textContent=d.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:TZ});
  $('date').textContent=d.toLocaleDateString('pl-PL',{
   weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:TZ
  });
