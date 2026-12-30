@@ -313,6 +313,37 @@ body{
  .bottom .c-trash{display:flex!important}
 }
 
+
+/* Lisse Dashboard — Glassmorphism × Samsung One UI refresh */
+:root{--glass-card:rgba(13,25,39,.48);--glass-edge:rgba(255,255,255,.25);--glass-shadow:0 18px 48px rgba(0,0,0,.22)}
+body{transition:background-color .5s ease}
+.card,.weather-radio-group>.card,.bottom .c-trash{
+ background:var(--glass-card)!important;
+ border:1px solid var(--glass-edge)!important;
+ border-radius:24px!important;
+ box-shadow:var(--glass-shadow),inset 0 1px 0 rgba(255,255,255,.18)!important;
+ -webkit-backdrop-filter:blur(22px) saturate(145%)!important;
+ backdrop-filter:blur(22px) saturate(145%)!important;
+}
+.card:before{opacity:.35!important;height:2px!important}
+.label{color:rgba(255,255,255,.94)!important;letter-spacing:.045em!important}
+.chip,.hour,.day,.newsitem,.match-item{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.15)!important}
+button.station{background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.24)!important}
+button.station.active,#youtubeButton.active{background:rgba(255,255,255,.88)!important;color:#132338!important}
+body.theme-day{--glass-card:rgba(24,43,59,.38);--glass-edge:rgba(255,255,255,.34)}
+body.theme-night{--glass-card:rgba(7,15,28,.58);--glass-edge:rgba(190,213,255,.24)}
+@media(min-width:901px){
+ .weather-radio-group{height:min(58%,520px)!important;align-self:end!important;margin-bottom:1.5vh!important;gap:14px!important}
+ .weather-radio-group>.card{padding:15px!important;border-radius:24px!important}
+ .bottom{top:auto!important;bottom:2.5vh!important;right:2vw!important;width:min(19vw,285px)!important}
+ .bottom .c-trash{padding:15px 16px!important}
+ .photo{border-radius:28px!important;overflow:hidden!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ .card{transition:background .35s ease,transform .35s ease,box-shadow .35s ease}
+ .card:hover{transform:translateY(-2px)}
+}
+
 </style>
 </head>
 <body>
@@ -481,6 +512,16 @@ function updateCountdown(){
  }
 }
 
+
+function setDashboardTheme(sunrise,sunset){
+ const now=new Date();
+ const hm=d=>{const p=d.split('T')[1]||'07:00';return p.slice(0,5)};
+ let rise=sunrise?hm(sunrise):'07:30',set=sunset?hm(sunset):'18:00';
+ const current=now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:TZ});
+ document.body.classList.toggle('theme-day',current>=rise&&current<set);
+ document.body.classList.toggle('theme-night',!(current>=rise&&current<set));
+}
+
 function updateClock(){
  const d=new Date();
  $('clock').textContent=d.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit',timeZone:TZ});
@@ -547,6 +588,7 @@ async function loadWeather(){
   }
   $('hours').innerHTML=cells.join('');
   $('sun').textContent='Wschód '+j.daily.sunrise[0].slice(11,16)+' · Zachód '+j.daily.sunset[0].slice(11,16);
+  setDashboardTheme(j.daily.sunrise[0],j.daily.sunset[0]);
   const dayNames=['Dziś','Jutro'];
   const dayCells=[];
   for(let n=0;n<3&&n<j.daily.time.length;n++){
@@ -888,6 +930,7 @@ audio.addEventListener('error',()=>{
 })();
 
 updateClock();
+setDashboardTheme();
 updateCountdown();
 renderTrash();
 loadWeather();
