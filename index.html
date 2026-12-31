@@ -242,15 +242,26 @@ body{
  isolation:isolate!important;
  background:#101820!important;
 }
-body::before{display:none!important}
+body::before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:0;
+ background-image:url("https://raw.githubusercontent.com/liwiabenedyk-prog/lisse-dashboard/main/att.TBw03y_CUfD54pWv95BGi4xvtWoPwg92KgO-l2P_qR0.jpeg?v=5");
+ background-position:center center;
+ background-size:cover;
+ background-repeat:no-repeat;
+ filter:brightness(.48);
+ pointer-events:none;
+}
 body::after{
  content:"";
  position:fixed;
  inset:0;
  z-index:0;
- background-image:url("https://raw.githubusercontent.com/liwiabenedyk-prog/lisse-dashboard/main/att.TBw03y_CUfD54pWv95BGi4xvtWoPwg92KgO-l2P_qR0.jpeg?v=4");
+ background-image:url("https://raw.githubusercontent.com/liwiabenedyk-prog/lisse-dashboard/main/att.TBw03y_CUfD54pWv95BGi4xvtWoPwg92KgO-l2P_qR0.jpeg?v=5");
  background-position:center center;
- background-size:100% 100%;
+ background-size:contain;
  background-repeat:no-repeat;
  pointer-events:none;
 }
