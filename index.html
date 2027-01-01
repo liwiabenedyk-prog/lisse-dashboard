@@ -596,6 +596,20 @@ function updateClock(){
  });
 }
 
+/* Zegar TV: wyrównanie do granicy sekundy + wznowienie po uśpieniu karty. */
+let clockTimer=null;
+function scheduleClock(){
+ if(clockTimer!==null)clearTimeout(clockTimer);
+ updateClock();
+ const delay=1000-(Date.now()%1000)+15;
+ clockTimer=setTimeout(scheduleClock,delay);
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='visible')scheduleClock();
+});
+window.addEventListener('pageshow',scheduleClock);
+window.addEventListener('focus',scheduleClock);
+
 function renderTrash(){
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(new Date());
  const next=TRASH.filter(x=>x[0]>=today).slice(0,3);
@@ -1001,7 +1015,7 @@ updateCountdown();
 renderTrash();
 loadWeather();
 loadNews();
-setInterval(updateClock,1000);
+scheduleClock();
 setInterval(updateCountdown,60000);
 updateBabyCountdown();
 setInterval(updateBabyCountdown,60000);
