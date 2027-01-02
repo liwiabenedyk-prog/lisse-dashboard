@@ -461,6 +461,28 @@ body.theme-night{--glass-card:rgba(7,15,28,.58);--glass-edge:rgba(190,213,255,.2
  .bottom .c-trash{padding:16px 18px!important}
 }
 
+
+/* Mocniejszy kontrast kafelka Laury — wyraźnie oddzielony od zdjęcia w tle. */
+@media (min-width:901px){
+ .bottom .c-laura{
+  background:linear-gradient(145deg,rgba(5,20,38,.94),rgba(8,29,46,.91))!important;
+  border:2px solid rgba(190,225,255,.72)!important;
+  box-shadow:0 12px 34px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.22),0 0 18px rgba(115,185,255,.14)!important;
+  backdrop-filter:blur(16px)!important;
+ }
+ .bottom .c-laura:before{
+  opacity:1!important;
+  height:5px!important;
+  background:linear-gradient(90deg,#6fc5ff,#d9efff,#6fc5ff)!important;
+ }
+ .bottom .c-laura .label{color:#c5e8ff!important;text-shadow:0 2px 5px #000!important}
+ .bottom .c-laura .laura-date{color:#fff!important;text-shadow:0 1px 4px #000!important}
+ .bottom .c-laura .laura-lesson{
+  background:rgba(255,255,255,.13)!important;
+  border:1px solid rgba(210,235,255,.18)!important;
+ }
+}
+
 </style>
 </head>
 <body>
