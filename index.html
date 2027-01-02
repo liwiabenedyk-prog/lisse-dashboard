@@ -677,25 +677,31 @@ function setDashboardTheme(sunrise,sunset){
 
 function updateClock(){
  const d=new Date();
- $('clock').textContent=d.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:TZ});
- $('date').textContent=d.toLocaleDateString('pl-PL',{
-  weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:TZ
- });
+ const time=$('clock');
+ const date=$('date');
+ if(time){
+  const value=d.toLocaleTimeString('pl-PL',{
+   hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:TZ
+  });
+  if(time.textContent!==value)time.textContent=value;
+ }
+ if(date){
+  const value=d.toLocaleDateString('pl-PL',{
+   weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:TZ
+  });
+  if(date.textContent!==value)date.textContent=value;
+ }
 }
 
-/* Zegar TV: wyrównanie do granicy sekundy + wznowienie po uśpieniu karty. */
-let clockTimer=null;
-function scheduleClock(){
- if(clockTimer!==null)clearTimeout(clockTimer);
- updateClock();
- const delay=1000-(Date.now()%1000)+15;
- clockTimer=setTimeout(scheduleClock,delay);
-}
+/* Zegar TV: odświeżanie kontrolne co 250 ms, zawsze na podstawie czasu systemowego.
+   Po wznowieniu karty od razu pobiera aktualny czas, bez nadrabiania opóźnionych tyknięć. */
+updateClock();
+setInterval(updateClock,250);
 document.addEventListener('visibilitychange',()=>{
- if(document.visibilityState==='visible')scheduleClock();
+ if(document.visibilityState==='visible')updateClock();
 });
-window.addEventListener('pageshow',scheduleClock);
-window.addEventListener('focus',scheduleClock);
+window.addEventListener('pageshow',updateClock);
+window.addEventListener('focus',updateClock);
 
 function renderTrash(){
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(new Date());
@@ -1157,7 +1163,7 @@ renderTrash();
 renderLauraPlan();
 loadWeather();
 loadNews();
-scheduleClock();
+updateClock();
 setInterval(updateCountdown,60000);
 updateBabyCountdown();
 setInterval(updateBabyCountdown,60000);
